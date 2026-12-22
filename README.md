@@ -4,7 +4,7 @@ This repository specifies the team that supports the people who support the chie
 
 The published object is an approved artifact version linked to source evidence. It is not a warehouse table and it is not a model version.
 
-This team is the peer of the [data-engineering agent team](https://github.com/danrmonty/data-eng-agent-team) and the [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team). Those repositories publish a number, a data product, an analysis, or a model. This one governs the policies, standards, ownership, metric definitions, glossary, and compliance evidence they rely on. It does not build pipelines, train models, grant warehouse access, or sign legal agreements. The operating rules were written from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md).
+This team is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team) and the [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team). Those repositories publish a number, a data product, an analysis, or a model. This one governs the policies, standards, ownership, metric definitions, glossary, and compliance evidence they rely on. It does not build pipelines, train models, grant warehouse access, or sign legal agreements. The operating rules were written from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md).
 
 The Markdown files define the rules. The Python programs check term ownership, rollout chains, environment records, and recorded draft decisions. They do not publish an artifact, accept a risk, or call a stakeholder. An external runtime must supply the agents, the tools, and the shared record store (the **blackboard**).
 
