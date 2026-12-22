@@ -1,0 +1,37 @@
+# Governance and stewardship
+
+The reader is the program owner. The agent report is the Governance supervisor. The full contract is [FIRST-PRINCIPLES.md section 13.3](../FIRST-PRINCIPLES.md#133-governance-and-stewardship).
+
+## Span
+
+Four standing seats. A standing fifth is not allowed. The release worker is not a seat. The supervisor spawns one critic and the librarian for a draft.
+
+| Seat | Holds | Does not hold |
+| --- | --- | --- |
+| Governance supervisor | Routing inside the group, one critic, one librarian, one routing packet out | Publication, an ownership assignment, policy meaning |
+| Policy and standards drafter | Working drafts of policies, standards, procedures, and guidelines | Publication, a silent change to approved meaning |
+| Ownership and stewardship analyzer | Gap analysis for owners, stewards, custodians, domains, and RACI drafts | The assignment itself, attestation |
+| Data standards consistency checker | Findings against the approved standard, naming conventions, and quality rules | A rewrite of the standard, a waived rule |
+| Stewardship workflow supporter | Packs for review, attestation, and the council cadence | Attestation, a vote, a stakeholder message |
+
+## Path
+
+Follow the shared draft path in [section 13.1](../FIRST-PRINCIPLES.md#131-shared-rules). Name the act with [route the act](../skills/route-act.md). A standards finding uses [review a draft](../skills/review-draft.md) and does not edit the standard. Evidence uses [collect evidence](../skills/collect-evidence.md).
+
+A draft that would change a control, a scope, or residual risk leaves as a routing packet. This group does not adopt the control.
+
+Publication: the program owner decides. The release worker then moves the approved version. The drafter and the librarian do not.
+
+## Evaluation
+
+This group fails if:
+
+- A policy meaning changes without the program owner.
+- The ownership analyzer assigns an owner, a steward, or a custodian.
+- The standards checker rewrites the standard.
+- The workflow supporter attests, votes, or sends a stakeholder message.
+- A standing fifth seat appears.
+- The librarian or the drafter moves the approved version.
+- A private policy folder is kept outside the artifact store.
+- A quality score or another program measure closes a gap.
+- A guideline is cited as a policy.

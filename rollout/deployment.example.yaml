@@ -1,0 +1,8 @@
+# Partial plan. The outcome is chosen. The mandate owner is still unknown.
+# A skip is not evidence. This file is not an approval.
+outcome_target: governance-program
+goal: Publish one data policy with an owner and linked evidence.
+features:
+  mandate:
+    decision_owner: FILL
+    evidence: FILL

@@ -1,0 +1,25 @@
+# Planning interview
+
+This interview plans a deployment. It grants no access, no approval, and no publication. A live governance issue uses the orchestrator's existing path at once.
+
+The rules and the five-line status are in [FIRST-PRINCIPLES.md section 9](../FIRST-PRINCIPLES.md#9-planning-interview). The capability layers are in [section 4](../FIRST-PRINCIPLES.md#4-capability-layers).
+
+Ask one question at a time. The first question is: What do you want someone to be able to do?
+
+The requester may answer, or say Not sure, Skip, Recommend, Pause, or Resume. A skip leaves the fact unknown. It is not evidence. Hold only the work that needs that fact.
+
+Map the answer to the smallest chain:
+
+| They need | Chain |
+| --- | --- |
+| To ask what the current rule is | `inquiry-only` |
+| Policies, standards, owners, and stewardship packs | `governance-program` |
+| Metric definitions, a glossary, and certification | `metric-program` |
+| Privacy assessments, controls, and regulatory watch | `privacy-program` |
+| All three groups, shared review, and monitoring | `governed-program` |
+| A pipeline, a model, a warehouse grant, or legal sign-off | No chain. Name the peer and stop |
+| Agents that execute a path people have already walked | `agent-evaluation`, and only by name |
+
+Recommend the smallest chain. A glossary project does not start the privacy program. A question about the current rule does not open a drafting group. Say that the recommendation is not a commitment.
+
+On pause, return the five-line status. The helper that prints the next question is `python3 -m rollout.deployment`. It writes nothing.

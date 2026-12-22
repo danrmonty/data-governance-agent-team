@@ -1,0 +1,213 @@
+# Nothing in this catalog is installed. A row is a candidate for intake and for scoped evidence.
+# "requires" names other capabilities. The trial is a proposal, not evidence.
+features:
+  mandate:
+    revision: "1"
+    outcome: The sponsor can name the first governance outcome, the program owner, and the compliance owner.
+    question: Which decision fails today, who relies on it, and who can approve a change to a policy, a metric, or a control?
+    trial: Walk one real request and name the owner for every consequential action.
+    requires: []
+  project-records:
+    revision: "1"
+    outcome: A second person can resume a case from an authorized record.
+    question: Where will plans and decision records live, for how long, and who may read them?
+    trial: Recover a prior non-sensitive revision and show that only the designated audience can read it.
+    requires: [mandate]
+  shared-platform:
+    revision: "1"
+    outcome: The team has an isolated place to store artifacts, on a platform someone else operates.
+    question: Who supplies the document platform, separates production from non-production, and can restore a disposable artifact?
+    trial: The provider shows isolation and restoration of a disposable policy draft.
+    requires: [project-records]
+  source-agreement:
+    revision: "1"
+    outcome: The sponsor and the owners agree which source records count and which uses are permitted.
+    question: Which policies, metrics, and regulations are in the first scope, and which uses are forbidden?
+    trial: Reconcile one worked example and one counterexample with the sponsor and both owners.
+    requires: [project-records]
+  permissions-audit:
+    revision: "1"
+    outcome: The team can show who may read, draft, or publish, and can reconstruct an action.
+    question: Who decides each worker's credential scope, and which events must the audit trail keep?
+    trial: Show an allowed read, a denied publication, and revocation, then recover the audit events without secret values.
+    requires: [shared-platform, source-agreement]
+  change-control:
+    revision: "1"
+    outcome: A maintainer can rebuild a working copy from fixed inputs and restore the prior version.
+    question: Which revision identifies the text and the evidence, and who controls publication credentials?
+    trial: Rebuild one revision twice from fixed inputs, reject a failing change, and restore the prior version.
+    requires: [permissions-audit]
+  blackboard:
+    revision: "1"
+    outcome: Authorized people can retrieve the same decision by id after a restart.
+    question: Which record types may each role read or append, and who restores the blackboard?
+    trial: Resume after a restart, detect a conflicting revision, and show that a drafter cannot write an approval.
+    requires: [permissions-audit, change-control]
+  artifact-store:
+    revision: "1"
+    outcome: One store holds working copies for every group. Production and non-production stores differ.
+    question: Where is the artifact store, who may write a working copy, and how is production isolated?
+    trial: Show two groups writing into one store, and a denied write from production into the non-production store's twin.
+    requires: [change-control, blackboard]
+  evidence-store:
+    revision: "1"
+    outcome: Citations and packs live in one evidence store, separate from the artifact text.
+    question: Where do source excerpts live, and who may append a pack?
+    trial: Link one pack to a draft and show the pack does not become an approval.
+    requires: [artifact-store]
+  inquiry-entry:
+    revision: "1"
+    outcome: A person has a known place to ask what the current rule is.
+    question: Who receives the question, and what happens when that person is away?
+    trial: Ask for one approved rule and one missing rule. The missing rule is withheld.
+    requires: [project-records]
+  inquiry-only:
+    revision: "1"
+    outcome: Answers cite an approved version or withhold. No drafting group is opened.
+    question: Which approved artifacts may be cited, and who checks that a draft was not paraphrased?
+    trial: Answer one question from an approved version and refuse to paraphrase a working copy.
+    requires: [inquiry-entry, artifact-store]
+  operating-model:
+    revision: "1"
+    outcome: The program owner has recorded one operating model.
+    question: Where do domain decisions sit, and who records that choice?
+    trial: Reject a draft that assumes a different model than the recorded one.
+    requires: [mandate, project-records]
+  ownership-model:
+    revision: "1"
+    outcome: Domains, owners, stewards, and custodians are recorded, and vacancies stay visible.
+    question: Who records an owner, and what happens to an asset with none?
+    trial: Show one recorded owner and one vacant domain that was not filled by an agent.
+    requires: [operating-model, artifact-store]
+  policy-lifecycle:
+    revision: "1"
+    outcome: A policy moves from draft to decision to publication only with evidence and the program owner.
+    question: Who may draft, who approves, and which evidence must be linked before publication?
+    trial: Stop a draft that has no evidence link, and stop a publication with no decision record.
+    requires: [ownership-model, evidence-store]
+  standards:
+    revision: "1"
+    outcome: Approved standards, including naming conventions and quality rules, can be checked without being rewritten.
+    question: Which standard is in force, and who may change its meaning?
+    trial: File a finding against a mismatched name and show the standard text did not change.
+    requires: [policy-lifecycle]
+  stewardship-workflow:
+    revision: "1"
+    outcome: Review, attestation, and council packs can be prepared without an agent attesting or voting.
+    question: Who attests, who meets, and what is the pack allowed to contain?
+    trial: Prepare one pack and show the attestation line is still empty.
+    requires: [ownership-model]
+  critic-and-librarian:
+    revision: "1"
+    outcome: One critic reviews a draft and the librarian versions a working copy. Neither publishes.
+    question: Who may spawn the critic, and where does the working copy go?
+    trial: Reject a second critic and reject a librarian move of the approved version.
+    requires: [artifact-store]
+  governance-program:
+    revision: "1"
+    outcome: The organization can draft, check, and publish policies, standards, and ownership records for one domain.
+    question: What is the first policy or standard a named consumer must be able to rely on?
+    trial: Publish one policy through the release worker after the program owner's decision, with evidence linked and the critic passed.
+    requires: [standards, stewardship-workflow, critic-and-librarian]
+  glossary:
+    revision: "1"
+    outcome: Cited terms resolve to one glossary entry with an owner.
+    question: Which terms must other artifacts cite, and who approves a change to a cited definition?
+    trial: Reject two definitions of one term, and reject a private glossary in one group.
+    requires: [artifact-store, ownership-model]
+  metric-definitions:
+    revision: "1"
+    outcome: A metric has one draft definition stating grain, measure, dimensions, owner, and evidence.
+    question: Which metric is first, and which published data product, if any, already computes it?
+    trial: Send back a definition with no grain and refuse a request to build the warehouse table.
+    requires: [glossary]
+  semantic-checks:
+    revision: "1"
+    outcome: Clashes inside the metric and glossary set become conflict records, not silent edits.
+    question: Who writes the conflict, and what stays approved while it is open?
+    trial: Open a conflict between two drafts of one metric and show neither draft was edited to hide it.
+    requires: [metric-definitions]
+  certification:
+    revision: "1"
+    outcome: The program owner can certify one metric. A label or a usage count cannot.
+    question: What evidence and which critic result must exist before certification is even offered?
+    trial: Withhold certification while the owner is missing, and publish one certification only after the decision record.
+    requires: [semantic-checks, evidence-store]
+  metric-program:
+    revision: "1"
+    outcome: The organization can govern metric definitions and the glossary without opening the privacy program.
+    question: Which certified metric should a named consumer be able to rely on, and which uses stay out?
+    trial: Certify one metric and show a conflicting synonym was not published beside it.
+    requires: [certification, critic-and-librarian]
+  classification:
+    revision: "1"
+    outcome: One classification scheme distinguishes personal data and sensitive data for this program.
+    question: Who approves the scheme, and what happens to a draft that invents a class?
+    trial: Send back a privacy draft that labels a field sensitive before the scheme exists.
+    requires: [ownership-model, artifact-store]
+  regulatory-scope:
+    revision: "1"
+    outcome: The compliance owner has recorded which laws and duties are in scope.
+    question: Which obligations are adopted, and which statute names remain citations only?
+    trial: Show a named statute that was not adopted, and one duty that was, with a decision record.
+    requires: [classification, source-agreement]
+  control-framework:
+    revision: "1"
+    outcome: Adopted controls are mapped to policies and risks. Unadopted frameworks stay proposals.
+    question: Which controls are adopted, and which policy does each one depend on?
+    trial: Record a gap against an adopted control and show an unadopted framework did not create a failure.
+    requires: [regulatory-scope, policy-lifecycle]
+  evidence-practice:
+    revision: "1"
+    outcome: Control and privacy claims link to evidence packs. A pack does not judge itself sufficient.
+    question: Who collects the pack, and who decides it is sufficient?
+    trial: Reject a control matrix cell with no evidence id, and show the collector did not close the gap.
+    requires: [control-framework, evidence-store]
+  pia-drafts:
+    revision: "1"
+    outcome: A privacy impact assessment can be drafted with purpose, minimization, and transfer called out.
+    question: Which processing activity is first, and which decisions stay with the compliance owner?
+    trial: Draft one assessment and show residual risk was not accepted inside the draft.
+    requires: [evidence-practice]
+  regulatory-monitor:
+    revision: "1"
+    outcome: A change in a cited regulatory source becomes a finding against the adopted scope.
+    question: Which sources are watched, and who may change the scope after a finding?
+    trial: File one finding and show the scope text did not change.
+    requires: [regulatory-scope, inquiry-entry]
+  privacy-program:
+    revision: "1"
+    outcome: The organization can monitor scope, draft privacy assessments, and record control gaps.
+    question: Which processing activity or control gap is the first privacy outcome?
+    trial: Complete one assessment draft and one gap record, and show neither adopted a law or closed itself.
+    requires: [pia-drafts, regulatory-monitor, critic-and-librarian]
+  consistency-detector:
+    revision: "1"
+    outcome: A clash across policy, metric, and privacy becomes one conflict and returns through the orchestrator.
+    question: Who may spawn the detector, and which two owners does a cross-domain clash name?
+    trial: Flag a privacy rule that would change a metric and show neither artifact was edited.
+    requires: [standards, semantic-checks, control-framework]
+  continuous-monitoring:
+    revision: "1"
+    outcome: Regulatory, ownership, and usage signals feed triage. They do not edit artifacts.
+    question: Which signals are in the first watch, and who is notified once per open item?
+    trial: Repeat one signal in an open window and show a second decision was not opened.
+    requires: [consistency-detector, regulatory-monitor, stewardship-workflow]
+  governed-program:
+    revision: "1"
+    outcome: Governance, metrics, and privacy share one artifact set, one critic path, and one monitor feed.
+    question: What is the first cross-domain conflict the program must be able to hold without publishing either side?
+    trial: Run one policy publication, one metric certification, one privacy draft, and one cross-domain conflict that stays unpublished.
+    requires: [governance-program, metric-program, privacy-program, consistency-detector, continuous-monitoring]
+  agent-runtime:
+    revision: "1"
+    outcome: A selected team can run with simulated tools. The package stays disabled.
+    question: Which seats need an agent, which decisions do people keep, and how is the package disabled?
+    trial: Rehearse a refused publication, an open conflict, and a skipped answer. Show live tools stayed off.
+    requires: [blackboard, permissions-audit]
+  agent-evaluation:
+    revision: "1"
+    outcome: The package fails the same gates as the written scenarios before anyone discusses enabling it.
+    question: Who reviews a failed rehearsal, and who may enable live tools after the handoff review?
+    trial: Run the governance scenarios against the package and show a fluent draft was not treated as published.
+    requires: [agent-runtime]
