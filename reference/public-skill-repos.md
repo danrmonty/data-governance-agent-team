@@ -20,11 +20,11 @@ Open this file when a local skill has a hole. Copy a check into a local skill on
 
 Do not add a seat, a human gate, or a write from this file.
 
-Five procedures from the packs below are already local skills. They are [draft a glossary term](../skills/draft-glossary-term.md), [draft a metric definition](../skills/draft-metric.md), [compare definitions](../skills/compare-definitions.md), [draft a quality rule](../skills/draft-quality-rule.md), and [draft an assessment](../skills/draft-assessment.md). The source files stay in those packs.
+Six procedures from the packs below are already local skills. They are [draft a glossary term](../skills/draft-glossary-term.md), [draft a metric definition](../skills/draft-metric.md), [compare definitions](../skills/compare-definitions.md), [draft a quality rule](../skills/draft-quality-rule.md), [classify sensitive data](../skills/classify-sensitive-data.md), and [draft an assessment](../skills/draft-assessment.md). The source files stay in those packs. `classify-sensitive-data` is a planned name in one pack. The local skill is this team's procedure for that job.
 
 ## Closest to this team's work
 
-These packs produce governance artifacts: a term, a metric definition, a quality finding, or a privacy draft.
+These packs produce governance artifacts: a term, a metric definition, a quality finding, a classification proposal, or a privacy draft.
 
 | Repo | Stars | License | Last push | Open later |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ These packs produce governance artifacts: a term, a metric definition, a quality
 
 [uchejerla/data-governance-agent-skills](https://github.com/uchejerla/data-governance-agent-skills) is the closest fit. Stars are zero. The two shipped skills draft a decidable glossary term and a column description. The term skill refuses invented meaning, records a duplicate search, and never publishes. That path matches the glossary updater and the glossary maintainer. The description skill writes technical metadata on a physical object. The data-engineering peer holds that object. This team cites a published id.
 
-The planned skills in that repo (`triage-data-quality-incident`, `classify-sensitive-data`, `design-dq-rule`) are not shipped. Do not treat the backlog as a pack.
+The planned skills in that repo (`triage-data-quality-incident`, `classify-sensitive-data`, `design-dq-rule`) are not shipped. Do not treat the backlog as a pack. `classify-sensitive-data` is a governance name on that backlog. It is not a data-engineering skill. This team already has the local procedure [classify sensitive data](../skills/classify-sensitive-data.md).
 
 [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills) is an analytics pack. Open `semantic-model-builder` and `metric-reconciliation` when a metric definition is drafted or two numbers disagree. Open `data-quality-audit` for the dimension names and the evidence a finding needs. Leave the scripts that profile a table, the HTML scorecard, and the step that declares a canonical warehouse source. This team does not compute the number. A disagreement is a conflict record.
 
@@ -76,7 +76,7 @@ Open `skills/data-quality-frameworks` only as a second copy of the same quality 
 | `implementing-data-quality-checks` | Freshness, volume, schema, completeness, uniqueness, and validity as names a rule may use. | Blocking checks, quarantine, and a choice of dbt, Great Expectations, or Soda. |
 | `designing-data-contracts` | Owner, semantics, and a versioned change as facts a standard may cite. | Enforcement at ingest, a quarantine table, and a schema registry. |
 | `managing-data-lineage-openlineage` | The event shape as evidence the peer may publish. | This team does not write pipeline lineage. |
-| `masking-pii-data` | Nothing that writes a mask. | Classification by regex, warehouse masking SQL, and deletion of rows. |
+| `masking-pii-data` | Nothing that writes a mask. Classification of a field uses [classify sensitive data](../skills/classify-sensitive-data.md). | Classification by regex, warehouse masking SQL, and deletion of rows. |
 | `handling-schema-evolution` | A breaking change as a finding against a named consumer. | The migration itself. |
 
 The GitHub license field reads `NOASSERTION`. The `LICENSE` file is Apache-2.0.
@@ -142,6 +142,7 @@ Open these files again only when the local skill has a hole.
 | [metric-reconciliation](https://github.com/nimrodfisher/data-analytics-skills/blob/main/02-documentation-knowledge/metric-reconciliation/SKILL.md) | `skills/compare-definitions.md` | Computing the gap, fixing a pipeline, and declaring a warehouse winner. |
 | [data-quality-frameworks](https://github.com/wshobson/agents/blob/main/plugins/data-engineering/skills/data-quality-frameworks/SKILL.md) and [implementing-data-quality-checks](https://github.com/Unknown-333/awesome-data-engineering-skills/blob/main/skills/implementing-data-quality-checks/SKILL.md) | `skills/draft-quality-rule.md` | Tool setup, blocking gates, and quarantine. |
 | [conducting-gdpr-dpia](https://github.com/mukul975/Privacy-Data-Protection-Skills/blob/main/plugins/privacy-impact-assessment-skills/skills/conducting-gdpr-dpia/SKILL.md) | `skills/draft-assessment.md` | Adopting GDPR, inventing a lawful basis, accepting residual risk, and a legal opinion. |
+| [`classify-sensitive-data`](https://github.com/uchejerla/data-governance-agent-skills/blob/main/SKILLS.md) (planned, not shipped) | `skills/classify-sensitive-data.md` | A classification decision. The local skill writes a proposal. The program owner decides the scheme. A scan, a column tag, and a mask stay with the peer. |
 
 ## Seen and set aside
 

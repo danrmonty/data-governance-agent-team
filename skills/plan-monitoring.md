@@ -12,7 +12,7 @@ A finding does not change a policy, a metric, a control, a classification, or re
 | An owner, steward, or custodian is vacant | Ownership and stewardship analyzer | Finding. The vacancy stays visible |
 | Use of a metric disagrees with the definition | Usage and adoption analyzer | Finding. Usage does not certify |
 | A quality rule misses | Data standards consistency checker | Finding. The checker does not weaken the rule |
-| A scan hit, a silent safeguard, or a missing lawful basis | Control and policy gap analyzer | Finding. The collector may attach the scan output. The analyst does not adopt a class |
+| A scan hit, a silent safeguard, or a missing lawful basis | Control and policy gap analyzer | Finding. The collector may attach the scan output. The analyst does not adopt a class. Use [classify sensitive data](classify-sensitive-data.md) to compare the hit with the approved scheme |
 | A review date or a retention period is overdue | Stewardship workflow supporter | Finding. Disposition waits if a legal hold is cited |
 | Pipeline lineage contradicts a metric's named inputs | Semantic conflict and consistency detector | Conflict. The checker does not edit the definition |
 

@@ -46,6 +46,7 @@ Load a skill only on its trigger.
 
 ## Privacy drafts
 
+- [Classify sensitive data](classify-sensitive-data.md) when a field or asset may be personal data, PII, sensitive data, special category data, or otherwise sensitive.
 - [Draft an assessment](draft-assessment.md) when a privacy impact assessment or a risk summary is written.
 
 ## Reading list

@@ -15,7 +15,7 @@ Map the answer to the smallest chain:
 | To ask what the current rule is | `inquiry-only` |
 | Policies, standards, owners, and stewardship packs | `governance-program` |
 | Metric definitions, a glossary, and certification | `metric-program` |
-| Privacy assessments, controls, and regulatory watch | `privacy-program` |
+| Privacy assessments, controls, regulatory watch, or a classification proposal for a field | `privacy-program` |
 | All three groups, shared review, and monitoring | `governed-program` |
 | A pipeline, a model, a warehouse grant, or legal sign-off | No chain. Name the peer and stop |
 | A metric definition and the published number | Split. This team takes the definition. The number is out of scope here |

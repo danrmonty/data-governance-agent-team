@@ -6,7 +6,7 @@ The draft states:
 
 - The processing and the purpose that was recorded.
 - The personal data the purpose needs.
-- The classification the approved scheme already names.
+- The classification the approved scheme already names. Use [classify sensitive data](classify-sensitive-data.md) when a field's class is still a proposal.
 - Any cross-border transfer, as its own decision.
 - Any new purpose, as its own decision.
 - The lawful basis the compliance owner recorded, or that the basis is missing.
