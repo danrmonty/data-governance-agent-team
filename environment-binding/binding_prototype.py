@@ -34,6 +34,7 @@ EXAMPLE = {
     "prod_artifact_store": "secret://artifact/prod",
     "nonprod_artifact_store": "secret://artifact/nonprod",
     "evidence_store": "secret://evidence/prod",
+    "blackboard": "secret://blackboard/prod",
     "publish_tool_holders": ["release-worker"],
     "critic_writes_artifacts": "off",
     "detector_edits_artifacts": "off",
@@ -79,7 +80,9 @@ def validate(record: dict) -> list[str]:
     for key in EXAMPLE:
         if key not in record:
             errors.append(f"MISSING {key}")
-    for key in ("prod_artifact_store", "nonprod_artifact_store", "evidence_store"):
+    for key in sorted(set(record) - set(EXAMPLE)):
+        errors.append(f"UNKNOWN {key}")
+    for key in ("prod_artifact_store", "nonprod_artifact_store", "evidence_store", "blackboard"):
         value = record.get(key)
         if not isinstance(value, str):
             errors.append(f"HANDLE {key}")
@@ -140,6 +143,8 @@ def mutants() -> dict[str, dict]:
         "quality_closes_gap": {"quality_closes_gap": "on"},
         "raw_parameter_secret": {"quality_result": "password=hunter2"},
         "named_parameter_without_handle": {"catalog_lookup": "Atlan"},
+        "unknown_permission": {"release_override": True},
+        "empty_blackboard": {"blackboard": ""},
     }
     built = {}
     for name, changes in specs.items():

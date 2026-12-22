@@ -2,7 +2,7 @@
 
 Use this when a signal arrives: a regulatory source, an ownership gap, metric use, a review date, evidence expiry, a quality-rule miss, a data discovery scan, a retention overrun, a safeguard that is not operating, or a lineage break on a certified metric. Read the signal from the bound port for that job. An unbound product name is not a watch.
 
-Write one finding or one conflict for that break, not both. A finding names the signal, the approved rule or version it was compared with, the evidence id, and the time. File it as triage through the orchestrator. A lineage break against named metric inputs is a conflict. It is not a recertification.
+Write one finding or one conflict for that break, not both. A finding names the source id and immutable revision or retrieval time, the signal, the approved rule or version it was compared with, the evidence id, and the time. For a regulatory finding, name the adopted-scope id and version and distinguish the authoritative source from commentary. Missing provenance or a scope mismatch leaves the item as unverified triage. File it through the orchestrator. A lineage break against named metric inputs is a conflict. It is not a recertification.
 
 A finding does not change a policy, a metric, a control, a classification, or regulatory scope. It does not delete, mask, or relabel data. A repeat signal for the same open item does not open a second decision and does not send a second notice to the owner.
 

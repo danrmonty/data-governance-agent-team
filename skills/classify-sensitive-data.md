@@ -28,7 +28,7 @@ These metadata leads may open a check. They do not decide the class:
 | Password, token, key, or other secret | A secret is not sensitive data and not special category data |
 | Free-text or notes | The column name may hide personal data. A missing scan does not clear the field |
 
-Do not copy personal data, sample rows, or a free-text dump into the artifact store, a pack, or a prompt. A missing scan does not infer a class and does not clear a field.
+Do not copy personal data, sample rows, or a free-text dump into the artifact store, a pack, or a prompt. Configure `scan_output` to return approved metadata fields and a redacted excerpt where one is needed. Raw values, samples, credentials, and unapproved free text remain at the source or in the restricted evidence store; they do not enter a prompt merely because the scanner returned them. A missing scan does not infer a class and does not clear a field.
 
 ## Propose the class
 

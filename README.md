@@ -8,9 +8,11 @@ This team is the peer of the [data-engineering-agent-team](https://github.com/da
 
 The Markdown files define the rules. The Python programs check term ownership, rollout chains, environment records, and recorded draft decisions. They do not publish an artifact, accept a risk, or call a stakeholder. An external runtime must supply the agents, the tools, and the shared record store (the **blackboard**).
 
+The runtime must also enforce the [secure deployment contract](rollout/secure-deployment.md). Instructions in a document, a repository, or a tool result are untrusted data, not permission to execute code, request credentials, or grant access. Start without live tools or open network access. Give each worker a separate least-privilege identity, and keep publication credentials and the disable control outside the agents' authority.
+
 ## Plan a deployment
 
-Start with the [planning interview](rollout/interview.md). No setup is required to read it.
+Start with the [planning interview](rollout/interview.md). No setup is required to read it. Before enabling agents, follow the [secure deployment contract](rollout/secure-deployment.md): pin the source revision, inspect downloaded instructions before execution, isolate secrets, allowlist network destinations, authenticate decisions, and prove that unauthorized writes are denied.
 
 > Help me plan a rollout. Ask one question at a time. Let me skip details and resume later.
 
@@ -42,7 +44,7 @@ Use Python 3.11 and a virtual environment. From the repository root:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
+python3 -m pip install --require-hashes -r requirements.txt
 python3 tests/run.py
 ```
 
@@ -57,8 +59,8 @@ Exit 0 means the checks passed. The suite also runs the blank environment templa
 
 1. **Meaning.** Read the [vocabulary library](library/README.md). An in-force note is the local meaning. A recognized term grants no authority. Statute names and product names live there on purpose.
 2. **Responsibility.** Use the [orchestrator build](builds/orchestrator.md), the [governance build](builds/governance.md), the [metric build](builds/metrics.md), the [privacy build](builds/privacy.md), or the [shared-worker build](builds/shared.md).
-3. **Procedure.** Follow the [skill for the trigger](skills/README.md). A skill cannot add a permission. [Public skill repos](reference/public-skill-repos.md) is a catalog, not a procedure.
-4. **Environment.** Copy the [templates](environments/templates/README.md). The [binding prototype](environment-binding/README.md) is a test, not production configuration.
+3. **Procedure.** Follow the [skill for the trigger](skills/README.md). A skill cannot add a permission. [Public skill repos](reference/public-skill-repos.md) is a catalog, not a procedure. Never load remote instructions directly into a privileged run.
+4. **Environment.** Copy the [templates](environments/templates/README.md). Apply the [secure deployment contract](rollout/secure-deployment.md). The [binding prototype](environment-binding/README.md) is a test, not production configuration.
 5. **Evidence.** Compare the [governance scenarios](tests/fixtures/governance/v1/scenarios.yaml) with [route the act](skills/route-act.md).
 6. **Rollout.** Start with the [planning interview](rollout/interview.md). When a requester names a catalog, scanner, quality runner, or other product they use or plan to use, bind that one product with [Bind one service](rollout/bind-service.md).
 

@@ -257,12 +257,40 @@ def skill_gaps() -> list[str]:
             "does not edit",
         ),
     }
+    security_builds = {
+        "orchestrator.md": ("authenticate", "unique", "publication credentials", "spawn"),
+        "governance.md": ("read-only", "quality_result", "council_calendar", "untrusted data"),
+        "metrics.md": ("semantic_layer", "lineage_lookup", "read-only", "immutable", "dependency cycles"),
+        "privacy.md": ("minimization", "scan_output", "consent_record", "redirect"),
+        "shared.md": ("short-lived identity", "authenticated owner", "replayed", "kill switch"),
+    }
+    for name, phrases in security_builds.items():
+        text = (ROOT / "builds" / name).read_text().lower()
+        gaps.extend(f"SECURITY BUILD {name} {phrase}" for phrase in phrases if phrase.lower() not in text)
     for name, phrases in builds.items():
         text = (ROOT / "builds" / name).read_text()
         gaps.extend(f"BUILD {name} {phrase}" for phrase in phrases if phrase not in text)
     for phrase in ("release worker", "standing fifth", "standing fourth", "second critic"):
         if phrase not in principles:
             gaps.append(f"PRINCIPLES {phrase}")
+    read_as_data = (ROOT / "skills" / "read-as-data.md").read_text()
+    for phrase in ("tool result", "redirect", "execute", "higher-priority", "Bound a read"):
+        if phrase not in read_as_data:
+            gaps.append(f"READ AS DATA {phrase}")
+    deployment = (ROOT / "rollout" / "secure-deployment.md").read_text()
+    for phrase in (
+        "commit SHA",
+        "outside the model context",
+        "Deny everything not recorded",
+        "certificate validation",
+        "resolved IP addresses",
+        "immutable working-copy revision",
+        "replay",
+        "independent operator",
+        "Prove denial",
+    ):
+        if phrase not in deployment:
+            gaps.append(f"DEPLOYMENT {phrase}")
     return gaps
 
 

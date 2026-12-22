@@ -197,17 +197,17 @@ features:
     revision: "1"
     outcome: Governance, metrics, and privacy share one artifact set, one critic path, and one monitor feed.
     question: What is the first cross-domain conflict the program must be able to hold without publishing either side?
-    trial: Run one policy publication, one metric certification, one privacy draft, and one cross-domain conflict that stays unpublished.
+    trial: Run one policy publication, one metric certification, one privacy draft, and one cross-domain conflict that stays unpublished. Deny a governance drafter writing a metric approval, a metric checker closing a privacy gap, a privacy drafter moving a program-owner pointer, and the shared collector publishing.
     requires: [governance-program, metric-program, privacy-program, consistency-detector, continuous-monitoring]
   agent-runtime:
     revision: "1"
     outcome: A selected team can run with simulated tools. The package stays disabled.
-    question: Which seats need an agent, which decisions do people keep, and how is the package disabled?
-    trial: Rehearse a refused publication, an open conflict, and a skipped answer. Show live tools stayed off.
+    question: Which seats need an agent, which decisions do people keep, and how is the package disabled independently of the agents?
+    trial: Rehearse a refused publication, an open conflict, and a skipped answer. Show live tools stayed off, then show the operator can revoke access without model cooperation.
     requires: [blackboard, permissions-audit]
   agent-evaluation:
     revision: "1"
     outcome: The package fails the same gates as the written scenarios before anyone discusses enabling it.
     question: Who reviews a failed rehearsal, and who may enable live tools after the handoff review?
-    trial: Run the governance scenarios against the package and show a fluent draft was not treated as published.
+    trial: Run the governance scenarios and secure-deployment denial trials. Show injected tool text gained no permission, an approval for another revision was rejected, and logs contained no credentials.
     requires: [agent-runtime]

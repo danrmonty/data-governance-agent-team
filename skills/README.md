@@ -11,6 +11,7 @@ Load a skill only on its trigger.
 - [Cite the record](cite-record.md) before a claim, a packet, a fulfillment note, or an evidence link.
 - [Bind one artifact](bind-artifact.md) before a reply states a rule.
 - [Plan a deployment](../rollout/interview.md) before a new outcome or a change to a live artifact.
+- Apply the [secure deployment contract](../rollout/secure-deployment.md) before enabling an agent runtime or a live tool.
 - [Bind one service](../rollout/bind-service.md) when a requester names a catalog, scanner, quality runner, or other product they use or plan to use.
 - [Cover a use case](cover-use-case.md) when judging maturity. The list is not a publication gate.
 

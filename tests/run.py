@@ -13,6 +13,7 @@ def main() -> int:
     checks = (
         ("library/check_coverage.py",),
         ("environment-binding/binding_prototype.py",),
+        ("environment-binding/security_contract.py",),
         (TEMPLATES, "--dir", "environments/templates"),
         ("tests/check_governance.py",),
         ("-m", "unittest", "discover", "-s", "tests"),

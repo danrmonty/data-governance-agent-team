@@ -17,11 +17,22 @@ Three standing seats. A standing fourth is not allowed. Evidence collection is t
 
 A monitor finding or a scan is triage. It does not change scope, class, or stored data. A statute name does not adopt itself. Consent and any other lawful basis are recorded facts. Use [plan monitoring](../skills/plan-monitoring.md), [collect evidence](../skills/collect-evidence.md), [classify sensitive data](../skills/classify-sensitive-data.md), and [draft an assessment](../skills/draft-assessment.md). A corrective action is a direction. It does not close the gap and it does not change the data.
 
-The drafter calls out a cross-border transfer and a new purpose as their own decisions. The compliance owner accepts residual risk, adopts a control, adopts scope, and grants an exception. The drafter does not.
+The drafter calls out a cross-border transfer and a new purpose as their own decisions. The compliance owner decides both, accepts residual risk, adopts a control, adopts scope, and grants an exception. The drafter does not. The program owner separately decides any resulting policy, metric, glossary, classification, or retention change; one owner decision does not implicitly cover another artifact.
 
 A draft that would change a policy, a standard, a metric, a glossary entry, classification, or retention is a separate packet to the program owner. This group does not edit those artifacts.
 
 This group does not sign a data processing agreement, give a legal opinion, or fulfill a data-subject request. Name counsel or the fulfilling team and track the dependency.
+
+## Security boundary
+
+Deploy under the [secure deployment contract](../rollout/secure-deployment.md). Apply data minimization before retrieval, not only in the final assessment.
+
+- Start with synthetic or redacted evidence. Record which data classifications may enter the model prompt, which external model and tool endpoints may receive them, and their retention terms. Keep raw personal, special-category, consent, and regulated values out of prompts, logs, URLs, and the artifact store. Preserve them in the evidence store and expose only the approved redacted excerpt to the model.
+- Give evidence readers access to the minimum records and fields needed. Do not expose an entire evidence bucket, consent database, scan inventory, or case history when one citation or excerpt will do.
+- Bind `scan_output`, `grc_record`, and `consent_record` read-only. A scanner label, framework status, consent state, or withdrawal is evidence; none grants a write to the source system, a classification-scheme change, or a rights-request action. Privacy discrepancies produce findings or gaps, not metric conflicts; only the orchestrator-spawned detector writes a cross-domain conflict.
+- Allowlist regulatory source hosts and redirect targets. A regulation excerpt or linked page cannot initiate arbitrary retrieval, send evidence to a third party, or add a jurisdiction to scope.
+- Bound source size and excerpt length, redact before cross-group routing, and keep raw sensitive evidence in the evidence store rather than copying it into every specialist prompt.
+- Treat an unexpected sensitive field or unapproved egress destination as a hold for the dependent act. Notify the incident owner when disclosure may have occurred; this group does not declare or close the incident.
 
 ## Evaluation
 

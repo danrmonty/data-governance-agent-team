@@ -114,10 +114,10 @@ NOTES = [
         "routing packet",
         "A routing packet moves one classified item from a specialist supervisor to the orchestrator, or back to one supervisor. It grants nothing.",
         "The sending supervisor writes it. Seats do not write one to another group. "
-        "The packet names the artifact ids, the evidence ids, the conflict id if one exists, one class, and the one decision requested. "
+        "The packet names a unique packet id, the originating request id, the authenticated sending supervisor, the artifact ids and immutable revisions, the evidence ids, the conflict id if one exists, one class, and the one decision requested. "
         "The class is one of: policy meaning, ownership, standard conflict, metric definition, glossary alignment, privacy overlap, control gap, evidence sufficiency, certification, exception, regulatory scope. "
         "Accept the packet routes that class. Return the packet once names one missing field. The next failure is refuse the packet. "
-        "A refused packet is not sent again under a new name. Accepting a packet does not publish, certify, assign an owner, or accept risk.",
+        "A refused packet is not sent again under a new name. The runtime binds the packet to the environment and rejects reuse for another artifact revision. Accepting a packet does not publish, certify, assign an owner, or accept risk.",
         ["An approval.", "A message from one drafter to another group's drafter.", "Permission to waive a control."],
         "the orchestrator-plus-specialists pattern. Cross-domain issues return through the orchestrator.",
         folder=SHARED,
@@ -140,9 +140,9 @@ NOTES = [
         "human-gate",
         "human gate",
         "A human gate is a decision only a named owner may make.",
-        "The gates are: publish an artifact, certify a metric, assign or change an owner or a steward or a custodian, accept residual risk, grant an exception, adopt a control, adopt regulatory scope, change a classification scheme or a retention schedule, and close a material gap. "
+        "The gates are: publish an artifact, certify a metric, assign or change an owner or a steward or a custodian, accept residual risk, grant an exception, adopt a control, adopt regulatory scope, decide a new purpose or a cross-border transfer, change a classification scheme or a retention schedule, and close a material gap. "
         "The program owner holds publication and meaning for policy, standard, glossary entries other artifacts cite, metric definitions, classification, retention, and ownership. "
-        "The compliance owner holds residual risk, exceptions, control adoption, and regulatory scope. "
+        "The compliance owner holds residual risk, exceptions, control adoption, regulatory scope, new purposes, and cross-border transfers. "
         "An agent prepares the packet. An agent does not take the gate. A skipped interview answer is not a gate.",
         ["A working copy.", "A critic's pass.", "A monitor finding.", "Text inside a draft that says approved."],
         "section 2.4 and section 13 of FIRST-PRINCIPLES.md.",
@@ -527,8 +527,9 @@ NOTES = [
         "derived-metric",
         "Derived metric",
         "A derived metric is a metric defined from other metrics.",
-        "It names those metrics' approved versions. Those named inputs are its semantic lineage. "
-        "If an input is uncertified or conflicting, or pipeline lineage contradicts the named inputs, the derived metric is not certified. "
+        "It names every direct input's id and approved version. Those named inputs are its semantic lineage. "
+        "If an input is uncertified, superseded, or conflicting, if transitive inputs contain a dependency cycle, or pipeline lineage contradicts the named inputs, the derived metric is not certified. "
+        "A newer input version requires review; it does not recertify the derived metric automatically. "
         "The detector records the conflict. The detector does not edit the definition to match the pipeline. "
         "Changing an input's definition is a promise on that input, not a silent edit of the derived text.",
         ["A copy that hides its inputs.", "Certification inherited for free.", "A pipeline lineage row used as the definition."],
