@@ -18,8 +18,11 @@ Map the answer to the smallest chain:
 | Privacy assessments, controls, and regulatory watch | `privacy-program` |
 | All three groups, shared review, and monitoring | `governed-program` |
 | A pipeline, a model, a warehouse grant, or legal sign-off | No chain. Name the peer and stop |
+| A metric definition and the published number | Split. This team takes the definition. The number is out of scope here |
 | Agents that execute a path people have already walked | `agent-evaluation`, and only by name |
 
-Recommend the smallest chain. A glossary project does not start the privacy program. A question about the current rule does not open a drafting group. Say that the recommendation is not a commitment.
+Recommend the smallest chain. Route by published object. An approved artifact stays here. A published number is out of scope here. A mixed ask becomes two requests. A glossary project does not start the privacy program. A question about the current rule does not open a drafting group. Say that the recommendation is not a commitment.
 
-On pause, return the five-line status. The helper that prints the next question is `python3 -m rollout.deployment`. It writes nothing.
+When the requester names a catalog, scanner, quality runner, observability tool, GRC product, semantic layer, consent platform, ticket tool, or council calendar they use or plan to use, bind that one product. Follow [Bind one service](bind-service.md). Ask which job the product holds. One pass binds one port. A product name is not evidence. A planned product holds the dependent tool. This interview does not install the product.
+
+On pause, return the five-line status. The helper that prints the next question is `python3 -m rollout.deployment`. The bind helper is `python3 -m rollout.bind`. Neither writes.

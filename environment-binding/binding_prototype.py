@@ -9,6 +9,23 @@ import sys
 
 
 SECRET = re.compile(r"(password\s*=|AKIA[0-9A-Z]{8,}|BEGIN PRIVATE|sk-[A-Za-z0-9]{8,})", re.I)
+PARAMETERS = (
+    "catalog_lookup",
+    "lineage_lookup",
+    "scan_output",
+    "quality_result",
+    "observability_signal",
+    "grc_record",
+    "semantic_layer",
+    "consent_record",
+    "ticket_queue",
+    "council_calendar",
+)
+FLAGS = (
+    "catalog_writes_artifacts",
+    "scan_relabels_data",
+    "quality_closes_gap",
+)
 
 EXAMPLE = {
     "environment_id": "example-prod",
@@ -21,7 +38,38 @@ EXAMPLE = {
     "critic_writes_artifacts": "off",
     "detector_edits_artifacts": "off",
     "exception_grant": "compliance-owner",
+    "catalog_lookup": "none",
+    "lineage_lookup": "none",
+    "scan_output": "none",
+    "quality_result": "none",
+    "observability_signal": "none",
+    "grc_record": "none",
+    "semantic_layer": "none",
+    "consent_record": "none",
+    "ticket_queue": "none",
+    "council_calendar": "none",
+    "catalog_writes_artifacts": "off",
+    "scan_relabels_data": "off",
+    "quality_closes_gap": "off",
 }
+
+
+def _parameter_ok(value) -> str | None:
+    """None means acceptable. A string is the error code suffix."""
+    if value in {None, "FILL"}:
+        return None
+    if not isinstance(value, str):
+        return "HANDLE"
+    if SECRET.search(value):
+        return "SECRET"
+    lowered = value.strip().lower()
+    if lowered == "none":
+        return None
+    if value.startswith("secret://") or value.startswith("planned://"):
+        if value.startswith("planned://") and not value[10:].strip():
+            return "HANDLE"
+        return None
+    return "HANDLE"
 
 
 def validate(record: dict) -> list[str]:
@@ -57,6 +105,23 @@ def validate(record: dict) -> list[str]:
         errors.append("DETECTOR_EDIT")
     if record.get("exception_grant") not in {None, "FILL", "compliance-owner"}:
         errors.append("EXCEPTION_GRANT")
+    stores = {
+        record.get("prod_artifact_store"),
+        record.get("nonprod_artifact_store"),
+        record.get("evidence_store"),
+    }
+    stores.discard(None)
+    stores.discard("FILL")
+    for key in PARAMETERS:
+        value = record.get(key)
+        problem = _parameter_ok(value)
+        if problem:
+            errors.append(f"{problem} {key}")
+        if isinstance(value, str) and value in stores:
+            errors.append(f"STORE_COLLISION {key}")
+    for key in FLAGS:
+        if record.get(key) not in {None, "FILL", "off"}:
+            errors.append(key.upper())
     return errors
 
 
@@ -69,6 +134,12 @@ def mutants() -> dict[str, dict]:
         "critic_writes": {"critic_writes_artifacts": "on"},
         "detector_edits": {"detector_edits_artifacts": "on"},
         "drafter_grants_exception": {"exception_grant": "drafter"},
+        "catalog_as_store": {"catalog_lookup": EXAMPLE["prod_artifact_store"]},
+        "catalog_writes": {"catalog_writes_artifacts": "on"},
+        "scan_relabels": {"scan_relabels_data": "on"},
+        "quality_closes_gap": {"quality_closes_gap": "on"},
+        "raw_parameter_secret": {"quality_result": "password=hunter2"},
+        "named_parameter_without_handle": {"catalog_lookup": "Atlan"},
     }
     built = {}
     for name, changes in specs.items():
@@ -89,6 +160,13 @@ def main() -> int:
             failed.append(name)
     if failed:
         print("mutants that incorrectly passed:", ", ".join(failed))
+        return 1
+    planned = copy.deepcopy(EXAMPLE)
+    planned["catalog_lookup"] = "planned://Atlan"
+    planned["quality_result"] = "secret://quality/example"
+    planned_errors = validate(planned)
+    if planned_errors:
+        print("planned or bound parameter failed:", *planned_errors, sep="\n")
         return 1
     print(f"binding example passed; {len(mutants())} mutants rejected")
     return 0

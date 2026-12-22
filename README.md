@@ -4,7 +4,7 @@ This repository specifies the team that supports the people who support the chie
 
 The published object is an approved artifact version linked to source evidence. It is not a warehouse table and it is not a model version.
 
-This team is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team) and the [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team). Those repositories publish a number, a data product, an analysis, or a model. This one governs the policies, standards, ownership, metric definitions, glossary, and compliance evidence they rely on. It does not build pipelines, train models, grant warehouse access, or sign legal agreements. The operating rules were written from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md).
+This team is the peer of the [data-engineering-agent-team](https://github.com/danrmonty/data-engineering-agent-team) and the [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team). Those repositories publish a number, a data product, an analysis, or a model. This one governs the policies, standards, ownership, metric definitions, glossary, and compliance evidence they rely on. It does not build pipelines, train models, grant warehouse access, or sign legal agreements. A metric definition and a glossary entry stand on their own. When a data-engineering peer is deployed, the two peers keep separate blackboards, stores, and ticket paths, and they share named published ids. When this program has not published an id, that peer may serve one bootstrap copy. A bootstrap copy is not a second approved version. The operating rules were written from [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md).
 
 The Markdown files define the rules. The Python programs check term ownership, rollout chains, environment records, and recorded draft decisions. They do not publish an artifact, accept a risk, or call a stakeholder. An external runtime must supply the agents, the tools, and the shared record store (the **blackboard**).
 
@@ -20,9 +20,10 @@ After [setup](#run-the-checks):
 python3 -m rollout.deployment
 python3 -m rollout.deployment --chain governance-program
 python3 -m rollout.infrastructure --target governance-program
+python3 -m rollout.bind
 ```
 
-The first command suggests one question. The second prints a prerequisite chain. The third names the first capability that has no evidence id. None of them authorizes publication.
+The first command suggests one question. The second prints a prerequisite chain. The third names the first capability that has no evidence id. The fourth prints the next bind question when a catalog, quality runner, or other named product is in use or planned. None of them authorizes publication.
 
 Inquiry is the smallest path. A policy program does not include metric certification or regulatory scope. The full program adds the three groups, the cross-domain detector, and monitoring. The agent runtime stays off that chain until someone selects it by name.
 
@@ -56,10 +57,10 @@ Exit 0 means the checks passed. The suite also runs the blank environment templa
 
 1. **Meaning.** Read the [vocabulary library](library/README.md). An in-force note is the local meaning. A recognized term grants no authority. Statute names and product names live there on purpose.
 2. **Responsibility.** Use the [orchestrator build](builds/orchestrator.md), the [governance build](builds/governance.md), the [metric build](builds/metrics.md), the [privacy build](builds/privacy.md), or the [shared-worker build](builds/shared.md).
-3. **Procedure.** Follow the [skill for the trigger](skills/README.md). A skill cannot add a permission.
+3. **Procedure.** Follow the [skill for the trigger](skills/README.md). A skill cannot add a permission. [Public skill repos](reference/public-skill-repos.md) is a catalog, not a procedure.
 4. **Environment.** Copy the [templates](environments/templates/README.md). The [binding prototype](environment-binding/README.md) is a test, not production configuration.
 5. **Evidence.** Compare the [governance scenarios](tests/fixtures/governance/v1/scenarios.yaml) with [route the act](skills/route-act.md).
-6. **Rollout.** Start with the [planning interview](rollout/interview.md).
+6. **Rollout.** Start with the [planning interview](rollout/interview.md). When a requester names a catalog, scanner, quality runner, or other product they use or plan to use, bind that one product with [Bind one service](rollout/bind-service.md).
 
 If the documents disagree, the in-force scope note wins until the responsible owner changes it.
 

@@ -24,7 +24,7 @@ A blackboard is the shared record of decisions, routing, conflicts, and monitori
 
 ## Scope in this org
 
-This store holds decision records, routing packets, conflict records, approvals, dissent, and monitoring dispositions. It does not hold the text of a policy, a metric definition, or a control. That text lives in the artifact store. It does not hold source excerpts. Those live in the evidence store. A blackboard record is not publication and not risk acceptance. Name the store. The phrase that pretends one store holds every truth is retired.
+This store holds decision records, routing packets, conflict records, approvals, dissent, and monitoring dispositions. It does not hold the text of a policy, a metric definition, or a control. That text lives in the artifact store. It does not hold source excerpts. Those live in the evidence store. Another team's decision log is a different store. A blackboard record is not publication and not risk acceptance. Name the store. The phrase that pretends one store holds every truth is retired.
 
 ## Not this term
 

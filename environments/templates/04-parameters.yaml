@@ -1,0 +1,13 @@
+catalog_lookup: FILL
+lineage_lookup: FILL
+scan_output: FILL
+quality_result: FILL
+observability_signal: FILL
+grc_record: FILL
+semantic_layer: FILL
+consent_record: FILL
+ticket_queue: FILL
+council_calendar: FILL
+catalog_writes_artifacts: FILL
+scan_relabels_data: FILL
+quality_closes_gap: FILL

@@ -16,7 +16,7 @@ Four standing seats. A standing fifth is not allowed. The release worker is not 
 
 ## Path
 
-Follow the shared draft path in [section 13.1](../FIRST-PRINCIPLES.md#131-shared-rules). Name the act with [route the act](../skills/route-act.md). A standards finding uses [review a draft](../skills/review-draft.md) and does not edit the standard. Evidence uses [collect evidence](../skills/collect-evidence.md).
+Follow the shared draft path in [section 13.1](../FIRST-PRINCIPLES.md#131-shared-rules). Name the act with [route the act](../skills/route-act.md). A quality rule uses [draft a quality rule](../skills/draft-quality-rule.md). A standards finding uses [review a draft](../skills/review-draft.md) and does not edit the standard. Evidence uses [collect evidence](../skills/collect-evidence.md).
 
 A draft that would change a control, a scope, or residual risk leaves as a routing packet. This group does not adopt the control.
 

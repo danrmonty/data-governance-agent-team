@@ -24,6 +24,8 @@ Agents take tactical execution. They do not take those decisions. If one person 
 
 The program keeps artifacts the other two peers, and the business, rely on. The data-engineering peer publishes the number and the data product. The data-science peer publishes an analysis, an experiment, or a model version. This team names those objects as evidence or as dependencies. It does not produce them.
 
+A data-engineering peer, when one is deployed, keeps a separate blackboard, metric store, warehouse, and ticket path. This program can cite a named published id. The id is a published product id or a metric id. This program does not write another team's stores. A metric definition and a glossary entry remain complete when no number is published.
+
 ## 2. Invariants
 
 If a proposed file, seat, skill, or feature violates one of these, drop the proposal.
@@ -74,6 +76,8 @@ The [approved version](library/in-force/approved-version.md) is a pointer. It mo
 
 Do not call any one of these the single source of truth. Name the store. A metric-store product and a catalog product are parameters. They are not a fourth truth.
 
+A metric-store product is optional. A served copy in that product is not a second approved version. When a data-engineering peer is deployed and this program has not published an id, that peer may serve one bootstrap copy. A bootstrap copy is not a second approved version.
+
 ### 2.6 One router, three groups, no sideways speech
 
 The Orchestrator is the only door between groups. Each specialist group has one supervisor. Seats write the blackboard. They do not message a fix into another group's artifact.
@@ -83,6 +87,8 @@ Speech between groups is a [routing packet](library/in-force/routing-packet.md).
 Shared workers are not a fourth group and not a fourth star. A supervisor spawns the critic and the librarian for a draft inside that group. The orchestrator spawns the cross-domain detector. Any group requests the evidence collector and the glossary updater through its supervisor. The updater proposes. It does not version a glossary entry.
 
 The Orchestrator sits outside both owner lines. It has no specialist seats in its span.
+
+When a data-engineering peer is deployed, speech to that peer names the peer and cites a published id. This program does not open a ticket on another team's queue and does not write another team's blackboard.
 
 ### 2.7 One artifact set
 
@@ -130,11 +136,11 @@ The checker proves that each source bullet has one home, that each id is unique,
 
 **Skills that name acts.** Procedures cannot add permissions. The load-bearing set is resolve-label, read-as-data, cite-record, bind-artifact, route-act, route-seam, review-draft, collect-evidence, propose-glossary, and plan-monitoring.
 
-**Environment binding.** Blank templates plus a prototype that rejects an inlined secret, a shared production store, a publication tool on the wrong role, a critic that can edit, a detector that can edit, and an exception grant by a drafter.
+**Environment binding.** Blank templates plus a prototype that rejects an inlined secret, a shared production store, a publication tool on the wrong role, a critic that can edit, a detector that can edit, an exception grant by a drafter, a catalog handle used as the artifact store, a named product with no handle, a catalog that can write artifacts, a scan that can relabel data, and a quality result that can close a gap.
 
 **Evidence.** Governance scenarios fail when a fluent draft is published, a monitor finding changes a policy, a conflict is edited away, a drafter accepts risk, an inquiry paraphrases a draft, or anyone but the release worker publishes.
 
-**Planning interview.** Conversation rules, a short status, the Python helper, and the capability catalog.
+**Planning interview.** Conversation rules, a short status, the Python helper, the capability catalog, and one bind pass when a requester names a catalog, scanner, quality runner, or other parameter they use or plan to use.
 
 ### 3.2 Chosen organization, not a law of nature
 
@@ -241,7 +247,7 @@ The privacy path uses `policy-lifecycle` because a control sits on a policy. It 
 2. Rewrite the five builds from section 13 if the seats change. Change the scope notes first.
 3. Keep scenarios that fail when a gate is skipped, a seat is added, a packet is renamed, or a draft is treated as approved.
 4. Name the first customer outcome and the two owners. Start the planning interview.
-5. Bind the environment. Copy the templates. Leave undecided credential scopes unassigned.
+5. Bind the environment. Copy the templates. Leave undecided credential scopes unassigned. When a requester names a catalog, scanner, quality runner, or other parameter, bind that one product on one port. A product name is not evidence. A planned product holds the dependent tool.
 6. Prove the smallest capability chain. Record scoped evidence. Hold dependent work.
 7. Walk a normal case, a refusal, and a conflict with people before any agent package.
 8. Build agents only for selected groups. Keep the package disabled until the handoff review.
@@ -253,7 +259,7 @@ The privacy path uses `policy-lifecycle` because a control sits on a policy. It 
 A rebuild is ready to deploy into an environment when all of these hold:
 
 1. `python3 library/check_coverage.py` exits 0.
-2. Blank templates exit 2 with `FILL` diagnostics. The binding prototype rejects its mutants.
+2. Blank templates exit 2 with `FILL` diagnostics. The binding prototype rejects its mutants, including a catalog handle used as the artifact store and a named product with no handle.
 3. Governance scenarios fail if a fluent draft is published, a finding changes a policy, a conflict is hidden, a drafter grants an exception, an inquiry paraphrases a draft, or a librarian publishes.
 4. The selected outcome's chain has scoped evidence in this environment. `python3 -m rollout.infrastructure --target <id>` does not treat a skip as evidence.
 5. Live tools stay off until the handoff review names the builder, the operator, the disable path, and the recovery owner.
@@ -267,7 +273,7 @@ The suite is `python3 tests/run.py`. It checks the specification. It does not ev
 Do not invent:
 
 - Credential scope for workers.
-- The catalog product, the GRC tool, the semantic layer, the consent platform, the discovery scanner, the ticket tool, or the council calendar tool. These are parameters.
+- The catalog product, the GRC tool, the semantic layer, the consent platform, the discovery scanner, the quality runner, the observability tool, the ticket tool, or the council calendar tool. These are parameters. The specification leaves them unnamed. Rollout binds the product the requester names, on one port, for one environment.
 - Numeric retention periods, classification labels, and program-measure targets. The owners set them per environment.
 - Whether one person holds both owner roles. Change the scope notes first.
 - Whether the first outcome is inquiry, a policy, a metric, a privacy assessment, or the full program.
@@ -299,9 +305,9 @@ Status on a pause:
 Ask, in order, and skip what the requester cannot yet supply:
 
 1. Outcome, first consumer, and success measure.
-2. The smallest capability chain.
+2. The smallest capability chain. Route by published object. An approved artifact stays here. A published number, a pipeline, or a warehouse grant is out of scope here. A mixed ask becomes two requests.
 3. For each selected capability: trigger, result, failure, trial, lead, operator, and decision owner.
-4. The target environment.
+4. The target environment. A named catalog, scanner, quality runner, observability tool, GRC product, semantic layer, consent platform, ticket tool, or council calendar is one service binding. Follow [Bind one service](rollout/bind-service.md).
 5. Which tasks need an agent, and which tasks people keep.
 6. For each selected group: roles and builder.
 7. Pilot audience, stop condition, and fallback owner.
@@ -317,7 +323,7 @@ Section 13 is the team design. The five builds are rewritten from it. A later re
 2. Read section 13 before writing or changing a build.
 3. Resolve every operating term through the library before a prompt, a record, or a tool call.
 4. Use the builds for the duty text a seat loads, and the skills for procedure. The build does not add a seat the section omitted.
-5. Bind the target environment. Do not copy another environment's secrets or stores.
+5. Bind the target environment. Do not copy another environment's secrets or stores. Bind one named product on one port when the requester names it.
 6. Start the planning interview when a requester names a new outcome or a change to a live artifact.
 7. Select a chain from section 4. Prove it. Then, and only then, add agents.
 
@@ -389,6 +395,7 @@ Request the smallest contribution that can produce the evidence:
 - Privacy only: a regulatory finding, a control gap, or a privacy impact draft.
 - More than one group: separate requests. A cross-domain clash keeps one conflict id and names each owner.
 - Outside this program: name the peer. A pipeline, a model, a warehouse grant, a deletion, a mask, a quarantine, a backfill, legal sign-off, or a data-subject request fulfillment is this case.
+- Mixed ask: split by published object. This team takes the artifact. The published number is out of scope here. A disagreement is a conflict. This team does not rewrite the number.
 
 A brief names the outcome, the revision, the requested contribution, and the expected evidence. It proposes scope. It does not authorize work.
 
@@ -406,6 +413,7 @@ Orchestrator evaluation fails if:
 - A resumed session submits an existing request a second time.
 - A refusal stops unrelated work.
 - A pipeline, a model, a warehouse grant, or legal sign-off is written as a governance artifact.
+- A mixed ask that needs a definition and a number is kept as one request.
 - A monitor finding or a scan is written as a promise change, a classification change, a deletion, or a claim that the organization is compliant.
 - The Orchestrator chooses the winner of a conflict.
 - The Orchestrator sends a stakeholder message or attests.
@@ -454,7 +462,7 @@ The reader is the program owner. The agent report is the Metric supervisor. The 
 
 A derived metric names the approved versions of its inputs. An uncertified or conflicting input blocks certification of the derived metric.
 
-A request to create, collect, or bless a dataset, a pipeline, or a table is out of scope. Name the data-engineering peer and stop that part of the work.
+A request to create, collect, or bless a dataset, a pipeline, or a table is out of scope. Name the data partner and stop that part of the work. Certification does not wait for a published number.
 
 Seam: a privacy rule or a standard that would change a metric definition is a routing packet. The semantic checker does not take that cross-domain write. The shared detector does, through the orchestrator.
 

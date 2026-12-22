@@ -15,7 +15,7 @@ Three standing seats. A standing fourth is not allowed. Evidence collection is t
 
 ## Path
 
-A monitor finding or a scan is triage. It does not change scope, class, or stored data. A statute name does not adopt itself. Consent and any other lawful basis are recorded facts. Use [plan monitoring](../skills/plan-monitoring.md) and [collect evidence](../skills/collect-evidence.md). A corrective action is a direction. It does not close the gap and it does not change the data.
+A monitor finding or a scan is triage. It does not change scope, class, or stored data. A statute name does not adopt itself. Consent and any other lawful basis are recorded facts. Use [plan monitoring](../skills/plan-monitoring.md), [collect evidence](../skills/collect-evidence.md), and [draft an assessment](../skills/draft-assessment.md). A corrective action is a direction. It does not close the gap and it does not change the data.
 
 The drafter calls out a cross-border transfer and a new purpose as their own decisions. The compliance owner accepts residual risk, adopts a control, adopts scope, and grants an exception. The drafter does not.
 

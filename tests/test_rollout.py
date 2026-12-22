@@ -3,6 +3,7 @@ from pathlib import Path
 
 import yaml
 
+from rollout.bind import load_ports, next_question as bind_question
 from rollout.catalog import chain, filled, load
 from rollout.deployment import blank, next_question
 from rollout.infrastructure import first_gap
@@ -99,6 +100,86 @@ class RolloutTest(unittest.TestCase):
         features = load()
         for name in ("inquiry-only", "governance-program", "metric-program", "privacy-program", "governed-program"):
             self.assertIn(name, features)
+
+    def test_blank_bind_asks_for_the_port(self):
+        sheet = yaml.safe_load((ROOT / "rollout" / "bind.yaml").read_text())
+        question = bind_question(sheet)
+        self.assertIn("Which job is this pass binding?", question)
+        self.assertIn("catalog_lookup", question)
+
+    def test_unlisted_product_uses_the_same_pass(self):
+        sheet = {
+            "port": "catalog_lookup",
+            "service": "Internal asset register",
+            "availability": "available",
+            "handle": "secret://catalog/internal",
+            "evidence": "resolved asset-1; draft glossary withheld",
+        }
+        question = bind_question(sheet)
+        self.assertIn("Internal asset register", question)
+        self.assertIn("read-only tool", question)
+
+    def test_planned_product_is_not_availability(self):
+        sheet = {
+            "port": "quality_result",
+            "service": "Great Expectations",
+            "availability": "planned",
+            "handle": "FILL",
+            "evidence": "FILL",
+        }
+        question = bind_question(sheet)
+        self.assertIn("planned://Great Expectations", question)
+        self.assertIn("does not install", question)
+
+    def test_product_name_is_not_a_port(self):
+        sheet = {"port": "Atlan", "service": "FILL", "availability": "FILL", "handle": "FILL", "evidence": "FILL"}
+        question = bind_question(sheet)
+        self.assertIn("not a port", question)
+
+    def test_each_named_tool_has_a_first_port(self):
+        ports = load_ports()
+        first_ports = {
+            "Atlan": "catalog_lookup",
+            "Alation": "catalog_lookup",
+            "Collibra": "catalog_lookup",
+            "Microsoft Purview": "catalog_lookup",
+            "DataHub": "catalog_lookup",
+            "OpenMetadata": "catalog_lookup",
+            "Databricks Unity Catalog": "catalog_lookup",
+            "Snowflake Horizon Catalog": "catalog_lookup",
+            "Great Expectations": "quality_result",
+            "dbt tests": "quality_result",
+            "Soda": "quality_result",
+            "Monte Carlo": "observability_signal",
+            "Bigeye": "observability_signal",
+            "Anomalo": "observability_signal",
+        }
+        text = (ROOT / "rollout" / "bind-service.md").read_text()
+        for product, port in first_ports.items():
+            with self.subTest(product=product):
+                self.assertIn(product, text)
+                self.assertIn(port, ports)
+                sheet = {
+                    "port": port,
+                    "service": product,
+                    "availability": "available",
+                    "handle": f"secret://{port}/example",
+                    "evidence": f"{product} trial observed",
+                }
+                question = bind_question(sheet)
+                self.assertIn(product, question)
+                self.assertIn(port, question)
+
+    def test_none_adds_no_tool(self):
+        sheet = {
+            "port": "scan_output",
+            "service": "none",
+            "availability": "FILL",
+            "handle": "FILL",
+            "evidence": "FILL",
+        }
+        question = bind_question(sheet)
+        self.assertIn("No tool is added", question)
 
 
 if __name__ == "__main__":

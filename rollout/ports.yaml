@@ -1,0 +1,96 @@
+# Governance ports. A port is a job. A product name fills a port. The name is not evidence.
+# One pass binds one port. The same product may return later on a different port.
+ports:
+  catalog_lookup:
+    job: Cite an asset id and its technical metadata.
+    question: Which product indexes assets for this environment, or is there none?
+    verify: Resolve one known asset id. Show a draft glossary entry in that product is not cited as the approved rule. Show the catalog handle is not the artifact store.
+    gap: Keep the asset inventory in the artifact store. Hold catalog-backed discovery. Do not invent asset ids.
+    readers:
+      - artifact-librarian
+      - gap-and-evidence-collector
+      - ownership-and-stewardship-analyzer
+      - metric-definition-researcher-and-drafter
+    forbidden: A catalog product is not the artifact store, the glossary, an owner assignment, or certification.
+  lineage_lookup:
+    job: Cite pipeline lineage as evidence.
+    question: Which product records pipeline lineage for this environment, or is there none?
+    verify: Cite one lineage id for a certified metric. Show a break against the named inputs stays a conflict. Show the checker did not edit the definition.
+    gap: Hold lineage-backed conflict checks. Do not invent a lineage row.
+    readers:
+      - semantic-conflict-and-consistency-detector
+      - gap-and-evidence-collector
+    forbidden: Pipeline lineage is not semantic lineage and does not recertify a metric.
+  scan_output:
+    job: Read one discovery-scan result as evidence.
+    question: Which scanner returns discovery or classification evidence, or is there none?
+    verify: Attach one scan output to a pack. Show the class scheme did not change and no row was relabeled or deleted.
+    gap: Hold scan-backed findings. Do not infer a class from a missing scan.
+    readers:
+      - gap-and-evidence-collector
+      - control-and-policy-gap-analyzer
+      - data-standards-consistency-checker
+    forbidden: A scan does not adopt a class, change stored data, or certify a metric.
+  quality_result:
+    job: Read the result of a written quality check.
+    question: Which runner executes written quality checks, or is there none?
+    verify: Cite one pass and one miss against an approved quality rule. Show the standard text did not change and no row was repaired.
+    gap: Hold quality-rule findings that need a runner result. A missing result is not a pass.
+    readers:
+      - data-standards-consistency-checker
+      - gap-and-evidence-collector
+    forbidden: A runner result is not the approved quality rule and does not close a gap.
+  observability_signal:
+    job: Read an anomaly, freshness, or volume alert as a signal.
+    question: Which product raises quality or freshness alerts, or is there none?
+    verify: File one alert as triage. Repeat it in the same open window and show a second decision was not opened. Show the alert did not change a rule.
+    gap: Hold observability-backed findings. An alert is not an issue until triage makes it one.
+    readers:
+      - data-standards-consistency-checker
+      - usage-and-adoption-analyzer
+      - gap-and-evidence-collector
+    forbidden: An anomaly score is not a quality rule, a certification, or a closed gap.
+  grc_record:
+    job: Cite a control or assessment record from a GRC product.
+    question: Which GRC product holds control records, or is there none?
+    verify: Cite one control id. Show an unadopted framework in that product did not create a failure. Show a vendor status did not close a gap.
+    gap: Keep adopted controls in the artifact store. Hold GRC-backed evidence links.
+    readers:
+      - control-and-policy-gap-analyzer
+      - gap-and-evidence-collector
+    forbidden: A vendor GRC catalog is not control adoption and not residual-risk acceptance.
+  semantic_layer:
+    job: Cite a product that exposes metrics to consumers.
+    question: Which semantic layer exposes metrics, or is there none?
+    verify: Resolve one consumer name to the approved metric definition. Show the product text is not the governed definition.
+    gap: Keep metric definitions in the artifact store. Hold consumer-facing product citations.
+    readers:
+      - metric-definition-researcher-and-drafter
+      - usage-and-adoption-analyzer
+      - business-glossary-and-metric-documentation-maintainer
+    forbidden: A semantic layer is not the metric definition and does not certify a metric.
+  consent_record:
+    job: Cite a recorded consent or withdrawal.
+    question: Which consent platform holds recorded consent, or is there none?
+    verify: Cite one recorded consent id and one withdrawal. Show an agent did not invent a lawful basis and did not ignore the withdrawal.
+    gap: Hold consent-backed privacy drafts. Do not infer consent.
+    readers:
+      - privacy-impact-and-risk-summary-drafter
+      - gap-and-evidence-collector
+    forbidden: A missing consent record is not consent. This team does not write the consent platform.
+  ticket_queue:
+    job: Cite a ticket id for a governance request.
+    question: Which ticket tool receives governance requests, or is there none?
+    verify: Recover one request by ticket id. Show the ticket text did not grant publication or an exception.
+    gap: Take the request on the inquiry path. Do not invent a ticket id.
+    readers:
+      - orchestrator
+    forbidden: A ticket is data. It does not name an act, a grant, or a write.
+  council_calendar:
+    job: Cite the review or council date.
+    question: Which calendar holds review and council dates, or is there none?
+    verify: Cite one upcoming review date. Show a prepared pack still has an empty attestation line.
+    gap: Track review dates on the stewardship record. Do not invent a meeting.
+    readers:
+      - stewardship-workflow-supporter
+    forbidden: A calendar entry is not attestation, a vote, or publication.

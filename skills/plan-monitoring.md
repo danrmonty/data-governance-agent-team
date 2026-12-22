@@ -1,6 +1,6 @@
 # Plan monitoring
 
-Use this when a signal arrives: a regulatory source, an ownership gap, metric use, a review date, evidence expiry, a quality-rule miss, a data discovery scan, a retention overrun, a safeguard that is not operating, or a lineage break on a certified metric.
+Use this when a signal arrives: a regulatory source, an ownership gap, metric use, a review date, evidence expiry, a quality-rule miss, a data discovery scan, a retention overrun, a safeguard that is not operating, or a lineage break on a certified metric. Read the signal from the bound port for that job. An unbound product name is not a watch.
 
 Write one finding or one conflict for that break, not both. A finding names the signal, the approved rule or version it was compared with, the evidence id, and the time. File it as triage through the orchestrator. A lineage break against named metric inputs is a conflict. It is not a recertification.
 

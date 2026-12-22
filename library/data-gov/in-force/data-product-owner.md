@@ -15,7 +15,7 @@ distinguishes:
 
 ## Definition
 
-The data product owner is the human in the data-engineering peer who holds grain, metric implementation, and the published number.
+The data product owner is the human accountable for a data product's grain and published number. That seat is not a seat in this program. Metric meaning stays with the program owner. When this program has not published an id, that owner may authorize one bootstrap served copy. That authorization is a serving decision. It is not certification.
 
 ## Scope in this org
 
@@ -29,4 +29,4 @@ This team does not take that seat and does not publish the number. A governance 
 
 ## Source
 
-the governance term list, pointed at the data-engineering peer so the name is not reused as a local seat.
+the governance term list. The name is not reused as a local seat.

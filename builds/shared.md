@@ -11,7 +11,7 @@ Shared workers are spawned, used, and released. They are not a group, they have 
 | Cross-domain consistency and conflict detector | One conflict record, routed back through the orchestrator | An edit. The detector does not edit either artifact and does not pick a winner |
 | Release worker | The approved-version pointer, after the matching owner's decision | The decision, the text, an exception, a certification judgment |
 
-The release worker is the only publication tool holder. A routing packet grants nothing. Use [review a draft](../skills/review-draft.md), [collect evidence](../skills/collect-evidence.md), [propose a glossary change](../skills/propose-glossary.md), and [route the act](../skills/route-act.md).
+The release worker is the only publication tool holder. A routing packet grants nothing. Use [review a draft](../skills/review-draft.md), [collect evidence](../skills/collect-evidence.md), [propose a glossary change](../skills/propose-glossary.md), [draft a glossary term](../skills/draft-glossary-term.md), and [route the act](../skills/route-act.md).
 
 ## Evaluation
 
