@@ -1,6 +1,6 @@
 # First principles
 
-This document specifies a data-governance program. It is the peer of the [data-engineering agent team](https://github.com/danrmonty/data-eng-agent-team) and the [data-science agent team](https://github.com/danrmonty/data-sci-agent-team). The published object here is an approved artifact version linked to source evidence. It is not a warehouse table and it is not a model version.
+This document specifies a data-governance program. It is the peer of the [data-engineering agent team](https://github.com/danrmonty/data-eng-agent-team) and the [data-science-agent-team](https://github.com/danrmonty/data-science-agent-team). The published object here is an approved artifact version linked to source evidence. It is not a warehouse table and it is not a model version.
 
 Keep this document with the [vocabulary library](library/README.md). Markdown defines the operating rules. Python checks term ownership, rollout chains, environment bindings, and recorded draft decisions. These programs do not publish an artifact, accept a risk, grant an exception, or call a stakeholder. An external runtime must supply the agents, the tools, and the shared record store.
 
