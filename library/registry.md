@@ -20,9 +20,12 @@
 | Business metadata | recognized | `library/data-gov/recognized/metadata.md#Business metadata` |
 | catalog maintainer | in-force | `library/data-gov/in-force/artifact-librarian.md` |
 | CCPA / CPRA | recognized | `library/data-gov/recognized/privacy-instruments.md#CCPA / CPRA` |
+| CDO | retired | `library/retired-labels.md` |
 | Centralized governance | recognized | `library/data-gov/recognized/operating-model.md#Centralized governance` |
 | Certification process | in-force | `library/data-gov/in-force/certification.md` |
 | Certified metric | in-force | `library/data-gov/in-force/certification.md` |
+| chief data officer | retired | `library/retired-labels.md` |
+| Chief Data Officer | retired | `library/retired-labels.md` |
 | compliance owner | in-force | `library/in-force/compliance-owner.md` |
 | conflict record | in-force | `library/in-force/conflict-record.md` |
 | Consent management | in-force | `library/data-gov/in-force/consent.md` |
@@ -47,6 +50,7 @@
 | Data discovery scan | in-force | `library/data-gov/in-force/scan.md` |
 | Data domain | in-force | `library/data-gov/in-force/data-domain.md` |
 | Data governance | in-force | `library/data-gov/in-force/data-governance.md` |
+| data governance lead | in-force | `library/in-force/program-owner.md` |
 | Data localization | in-force | `library/data-gov/in-force/transfer-limit.md` |
 | Data minimization | in-force | `library/data-gov/in-force/data-minimization.md` |
 | Data ownership | in-force | `library/data-gov/in-force/data-ownership.md` |

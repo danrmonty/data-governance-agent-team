@@ -1,6 +1,6 @@
 # Data governance agent team
 
-This repository specifies the team that supports the people who support the chief data officer. The orchestrator routes work. Three specialist groups draft and check: governance and stewardship, metric governance, and privacy and compliance. Shared workers version one artifact set, collect evidence, flag cross-domain conflicts, and review drafts. Humans decide, negotiate, and remain accountable.
+This repository specifies the team that supports the program owner. The orchestrator routes work. Three specialist groups draft and check: governance and stewardship, metric governance, and privacy and compliance. Shared workers version one artifact set, collect evidence, flag cross-domain conflicts, and review drafts. Humans decide, negotiate, and remain accountable.
 
 The published object is an approved artifact version linked to source evidence. It is not a warehouse table and it is not a model version.
 

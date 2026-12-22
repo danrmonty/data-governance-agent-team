@@ -179,12 +179,14 @@ NOTES = [
         "program-owner",
         "program owner",
         "The program owner is the human who holds policy, standard, ownership, metric, glossary, classification, and retention decisions for this program.",
-        "The program owner supports the chief data officer and may be that officer. "
+        "The program owner is the head person responsible for data definitions. "
         "The owner keeps every human gate on those promises. The owner does not accept residual risk, adopt regulatory scope, or grant an exception. Those sit with the compliance owner. "
         "The governance supervisor and the metric supervisor are the agent's reports to this owner. They are not the owner.",
         ["The compliance owner.", "The data product owner in the data-engineering peer.", "A steward who attests."],
         "section 1 of FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.",
         folder=SHARED,
+        aliases=["data governance lead"],
+        retired=["chief data officer", "Chief Data Officer", "CDO"],
         distinguishes=["compliance-owner", "human-gate", "data-product-owner"],
     ),
     n(
@@ -229,7 +231,7 @@ NOTES = [
     n(
         "data-governance",
         "Data governance",
-        "Data governance is the program that keeps ownership, policy, standards, metric meaning, and compliance artifacts current for the people who support the chief data officer.",
+        "Data governance is the program that keeps ownership, policy, standards, metric meaning, and compliance artifacts current for the program owner.",
         "This repository specifies that program. Agents draft, check, collect evidence, and monitor. Humans decide, negotiate with stakeholders, and remain accountable. "
         "The program does not build pipelines, train models, grant warehouse access, or sign legal agreements.",
         ["A single document.", "A tool deployment.", "The data-engineering peer's publication of a table."],

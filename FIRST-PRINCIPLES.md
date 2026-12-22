@@ -8,7 +8,7 @@ A later rebuild that copies the data-engineering tree and renames gold to policy
 
 ## 1. The job
 
-The organization exists so the people who support the chief data officer can keep one evolving set of governance artifacts current, ask what the current rule is, and get a safe draft or a withheld answer when a policy, a metric definition, a control, or an evidence pack is missing, conflicting, stale, or out of scope.
+The organization exists so the program owner can keep one evolving set of governance artifacts current, ask what the current rule is, and get a safe draft or a withheld answer when a policy, a metric definition, a control, or an evidence pack is missing, conflicting, stale, or out of scope.
 
 Agents produce first drafts, gap analyses, conflict records, and recommendations. Humans own decisions, stakeholder negotiation, and accountability. The team does not build pipelines, train models, grant warehouse access, or sign legal agreements.
 

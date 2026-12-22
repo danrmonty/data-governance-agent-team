@@ -238,6 +238,9 @@ Do not write these labels in a prompt, a blackboard record, an artifact, or a to
 | gold | approved version | `approved-version` |
 | production alias | approved version | `approved-version` |
 | gold promotion | publication | `approved-version` |
+| chief data officer | program owner | `program-owner` |
+| Chief Data Officer | program owner | `program-owner` |
+| CDO | program owner | `program-owner` |
 """,
 }
 

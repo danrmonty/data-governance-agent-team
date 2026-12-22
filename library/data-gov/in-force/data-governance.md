@@ -15,7 +15,7 @@ distinguishes:
 
 ## Definition
 
-Data governance is the program that keeps ownership, policy, standards, metric meaning, and compliance artifacts current for the people who support the chief data officer.
+Data governance is the program that keeps ownership, policy, standards, metric meaning, and compliance artifacts current for the program owner.
 
 ## Scope in this org
 

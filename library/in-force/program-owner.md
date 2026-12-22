@@ -2,8 +2,12 @@
 id: program-owner
 label: program owner
 status: in-force
-aliases: []
-retired_aliases: []
+aliases:
+  - data governance lead
+retired_aliases:
+  - chief data officer
+  - Chief Data Officer
+  - CDO
 source_terms: []
 distinguishes:
   - compliance-owner
@@ -19,7 +23,7 @@ The program owner is the human who holds policy, standard, ownership, metric, gl
 
 ## Scope in this org
 
-The program owner supports the chief data officer and may be that officer. The owner keeps every human gate on those promises. The owner does not accept residual risk, adopt regulatory scope, or grant an exception. Those sit with the compliance owner. The governance supervisor and the metric supervisor are the agent's reports to this owner. They are not the owner.
+The program owner is the head person responsible for data definitions. The owner keeps every human gate on those promises. The owner does not accept residual risk, adopt regulatory scope, or grant an exception. Those sit with the compliance owner. The governance supervisor and the metric supervisor are the agent's reports to this owner. They are not the owner.
 
 ## Not this term
 
