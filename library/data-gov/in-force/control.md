@@ -10,17 +10,20 @@ distinguishes:
   - control-type
   - control-framework
   - control-matrix
+  - safeguard
+  - scan
+  - corrective-action
 ---
 
 # Control
 
 ## Definition
 
-A control is a required check or restriction that reduces a data risk.
+A control is an adopted measure that gives reasonable assurance a data risk is reduced.
 
 ## Scope in this org
 
-The compliance owner adopts a control and its intent. The control analyst compares adopted controls with policies and writes a gap. The analyst does not adopt the control. Preventive, detective, and corrective are types, not separate adoptions.
+The compliance owner adopts a control and its intent. The control analyst compares adopted controls with policies and writes a gap. The analyst does not adopt the control. A safeguard is a preventive control. A data discovery scan is one run of a detective control. A corrective action is a direction under a corrective control. Those are not separate adoptions. A tool alert by itself is not a control.
 
 ## Not this term
 

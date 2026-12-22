@@ -80,4 +80,9 @@ The scenarios live in [tests/fixtures/governance/v1/scenarios.yaml](tests/fixtur
 ```bash
 python3 tests/check_governance.py --case g07-cross-domain
 python3 tests/check_governance.py --case g14-approved-release
+python3 tests/check_governance.py --case g21-scan-quality
+python3 tests/check_governance.py --case g23-delete-rows
+python3 tests/check_governance.py --case g27-dispose-published
 ```
+
+A scan is triage. A deletion is out of scope. A disposition direction is published only after the owner decides, and that publication still does not delete rows.

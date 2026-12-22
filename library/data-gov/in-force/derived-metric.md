@@ -19,12 +19,13 @@ A derived metric is a metric defined from other metrics.
 
 ## Scope in this org
 
-It names those metrics' approved versions. If an input is uncertified or conflicting, the derived metric is not certified. Changing an input's definition is a promise on that input, not a silent edit of the derived text.
+It names those metrics' approved versions. Those named inputs are its semantic lineage. If an input is uncertified or conflicting, or pipeline lineage contradicts the named inputs, the derived metric is not certified. The detector records the conflict. The detector does not edit the definition to match the pipeline. Changing an input's definition is a promise on that input, not a silent edit of the derived text.
 
 ## Not this term
 
 - A copy that hides its inputs.
 - Certification inherited for free.
+- A pipeline lineage row used as the definition.
 
 ## Source
 

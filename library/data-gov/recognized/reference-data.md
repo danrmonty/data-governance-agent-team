@@ -1,17 +1,6 @@
 # reference-data
 
-Recognized terms. Quality axes and reference-data names. A quality rule note wins where a rule is in force. Building a golden record is out of scope.
-
-## Data quality dimensions (accuracy, completeness, consistency, timeliness, validity, uniqueness)
-
-id: data-quality-dimensions-accuracy-completeness-consistency-timeliness-val
-status: recognized
-source_terms:
-  - "Data quality dimensions (accuracy, completeness, consistency, timeliness, validity, uniqueness)"
-
-These six names are the usual axes of a quality rule. Listing them does not create a rule and does not set a score.
-
-Source: the data-governance term list. This entry records the industry word. It grants no seat, gate, or write.
+Recognized terms. Shared entity and code-set names. A quality rule note wins where a rule is in force. Building the table that stores a golden record is out of scope. The survivorship standard, once adopted, is a standard.
 
 ## Master data
 
@@ -20,7 +9,7 @@ status: recognized
 source_terms:
   - Master data
 
-Master data is the shared record of a core entity, such as a customer or a product. Building or blessing that record belongs to the data-engineering peer.
+Master data is the shared data about a core entity, such as a customer or a product. The definition of that entity is a glossary or standard concern for this team. Building or blessing the table belongs to the data-engineering peer.
 
 Source: the data-governance term list. This entry records the industry word. It grants no seat, gate, or write.
 
@@ -42,7 +31,7 @@ status: recognized
 source_terms:
   - Golden record
 
-A golden record is the chosen surviving row for one entity. Survivorship and the table that holds it belong to the data-engineering peer.
+A golden record is the trusted representation of one entity. It may combine attributes from more than one source. It is not always one surviving source row. The survivorship standard, when adopted, is a standard in this program. The table that stores the record belongs to the data-engineering peer.
 
 Source: the data-governance term list. This entry records the industry word. It grants no seat, gate, or write.
 
@@ -53,6 +42,6 @@ status: recognized
 source_terms:
   - Survivorship rules
 
-Survivorship rules say which source wins when master-data values disagree. Writing them into a pipeline is out of scope here.
+Survivorship rules say which source wins for each attribute when master-data values disagree. Adopted as a standard, they are a program-owner promise. Writing them into a pipeline belongs to the data-engineering peer.
 
 Source: the data-governance term list. This entry records the industry word. It grants no seat, gate, or write.

@@ -6,6 +6,7 @@
 | Accountability framework | in-force | `library/data-gov/in-force/accountability.md` |
 | Active metadata | recognized | `library/data-gov/recognized/metadata.md#Active metadata` |
 | Adoption metrics | in-force | `library/data-gov/in-force/program-measure.md` |
+| Alert | in-force | `library/data-gov/in-force/alert.md` |
 | approved version | in-force | `library/in-force/approved-version.md` |
 | Artifact librarian | in-force | `library/data-gov/in-force/artifact-librarian.md` |
 | Artifact librarian / catalog maintainer | in-force | `library/data-gov/in-force/artifact-librarian.md` |
@@ -31,6 +32,7 @@
 | Control framework | in-force | `library/data-gov/in-force/control-framework.md` |
 | Control matrix | in-force | `library/data-gov/in-force/control-matrix.md` |
 | control type | in-force | `library/data-gov/in-force/control-type.md` |
+| Corrective action | in-force | `library/data-gov/in-force/corrective-action.md` |
 | Corrective control | in-force | `library/data-gov/in-force/control-type.md` |
 | Cross-border data transfer | in-force | `library/data-gov/in-force/transfer-limit.md` |
 | Cross-domain consistency and conflict detector | in-force | `library/data-gov/in-force/consistency-detector.md` |
@@ -42,6 +44,7 @@
 | Data council / governance council | in-force | `library/data-gov/in-force/governance-council.md` |
 | Data custodian | in-force | `library/data-gov/in-force/data-custodian.md` |
 | Data dictionary | recognized | `library/data-gov/recognized/metadata.md#Data dictionary` |
+| Data discovery scan | in-force | `library/data-gov/in-force/scan.md` |
 | Data domain | in-force | `library/data-gov/in-force/data-domain.md` |
 | Data governance | in-force | `library/data-gov/in-force/data-governance.md` |
 | Data localization | in-force | `library/data-gov/in-force/transfer-limit.md` |
@@ -51,7 +54,7 @@
 | Data privacy | in-force | `library/data-gov/in-force/privacy.md` |
 | Data processing agreement | recognized | `library/data-gov/recognized/privacy-instruments.md#Data processing agreement` |
 | Data product owner | in-force | `library/data-gov/in-force/data-product-owner.md` |
-| Data quality dimensions (accuracy, completeness, consistency, timeliness, validity, uniqueness) | recognized | `library/data-gov/recognized/reference-data.md#Data quality dimensions (accuracy, completeness, consistency, timeliness, validity, uniqueness)` |
+| Data quality dimensions (accuracy, completeness, consistency, timeliness, validity, uniqueness) | recognized | `library/data-gov/recognized/quality-dimensions.md#Data quality dimensions (accuracy, completeness, consistency, timeliness, validity, uniqueness)` |
 | Data quality maturity | recognized | `library/data-gov/recognized/maturity.md#Data quality maturity` |
 | Data quality rules | in-force | `library/data-gov/in-force/quality-rule.md` |
 | Data quality score | in-force | `library/data-gov/in-force/quality-score.md` |
@@ -69,6 +72,7 @@
 | Derived metric | in-force | `library/data-gov/in-force/derived-metric.md` |
 | Detective control | in-force | `library/data-gov/in-force/control-type.md` |
 | Dimension | in-force | `library/data-gov/in-force/dimension.md` |
+| Disposition | in-force | `library/data-gov/in-force/disposition.md` |
 | Documentation and glossary updater | in-force | `library/data-gov/in-force/glossary-updater.md` |
 | Domain owner | in-force | `library/data-gov/in-force/domain-owner.md` |
 | DPIA | in-force | `library/data-gov/in-force/pia.md` |
@@ -102,6 +106,8 @@
 | Issue resolution time | in-force | `library/data-gov/in-force/program-measure.md` |
 | Issue triage | in-force | `library/data-gov/in-force/triage.md` |
 | KPI | in-force | `library/data-gov/in-force/kpi.md` |
+| Lawful basis | in-force | `library/data-gov/in-force/lawful-basis.md` |
+| Legal hold | recognized | `library/data-gov/recognized/privacy-instruments.md#Legal hold` |
 | legal sign-off boundary | in-force | `library/in-force/privacy-is-not-legal.md` |
 | Lineage | recognized | `library/data-gov/recognized/metadata.md#Lineage` |
 | Master data | recognized | `library/data-gov/recognized/reference-data.md#Master data` |
@@ -118,12 +124,14 @@
 | Metric store | recognized | `library/data-gov/recognized/metric-products.md#Metric store` |
 | Metric supervisor | in-force | `library/data-gov/in-force/metric-supervisor.md` |
 | Naming conventions | in-force | `library/data-gov/in-force/standard.md` |
+| Nonconformity | in-force | `library/data-gov/in-force/nonconformity.md` |
 | operating model | in-force | `library/data-gov/in-force/operating-model.md` |
 | Operational metadata | recognized | `library/data-gov/recognized/metadata.md#Operational metadata` |
 | Orchestrator | in-force | `library/in-force/orchestrator.md` |
 | Ownership and stewardship analyzer | in-force | `library/data-gov/in-force/ownership-analyst.md` |
 | personal data | in-force | `library/data-gov/in-force/personal-data.md` |
 | Personal data / PII | in-force | `library/data-gov/in-force/personal-data.md` |
+| Personal data breach | recognized | `library/data-gov/recognized/privacy-instruments.md#Personal data breach` |
 | PIA | in-force | `library/data-gov/in-force/pia.md` |
 | PII | in-force | `library/data-gov/in-force/personal-data.md` |
 | Policy | in-force | `library/data-gov/in-force/policy.md` |
@@ -156,10 +164,12 @@
 | return the packet once | in-force | `library/in-force/routing-packet.md` |
 | Risk assessment | in-force | `library/data-gov/in-force/risk-assessment.md` |
 | routing packet | in-force | `library/in-force/routing-packet.md` |
+| Safeguard | in-force | `library/data-gov/in-force/safeguard.md` |
 | Semantic conflict and consistency detector | in-force | `library/data-gov/in-force/semantic-checker.md` |
 | Semantic layer | recognized | `library/data-gov/recognized/metric-products.md#Semantic layer` |
 | Sensitive data | in-force | `library/data-gov/in-force/sensitive-data.md` |
 | Single source of truth | retired | `library/retired-labels.md` |
+| Special category data | in-force | `library/data-gov/in-force/special-category-data.md` |
 | Standard | in-force | `library/data-gov/in-force/standard.md` |
 | Standard review cycle | in-force | `library/data-gov/in-force/review-cycle.md` |
 | Steward engagement | in-force | `library/data-gov/in-force/program-measure.md` |

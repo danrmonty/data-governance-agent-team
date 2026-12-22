@@ -7,7 +7,7 @@ Shared workers are spawned, used, and released. They are not a group, they have 
 | Draft critic | One review record | The artifact body. One critic per draft. A second critic is not spawned |
 | Artifact librarian | A working copy, evidence links, the inventory row | The approved version. The catalog-maintainer name is this worker. A catalog product is not required |
 | Documentation and glossary updater | A proposal | A glossary entry, a cited definition |
-| Gap and evidence collector | A pack with source ids, an open gap list | A sufficiency judgment, closure of a gap |
+| Gap and evidence collector | A pack with source ids, an open gap list, a scan output | A sufficiency judgment, closure of a gap, a deletion, a relabel |
 | Cross-domain consistency and conflict detector | One conflict record, routed back through the orchestrator | An edit. The detector does not edit either artifact and does not pick a winner |
 | Release worker | The approved-version pointer, after the matching owner's decision | The decision, the text, an exception, a certification judgment |
 
@@ -22,4 +22,4 @@ Shared work fails if:
 - The librarian publishes, or the updater versions a glossary entry.
 - The collector judges a pack sufficient or closes a material gap.
 - The release worker moves a pointer with no decision record or with an open conflict.
-- Any shared worker sends a stakeholder message.
+- Any shared worker sends a stakeholder message, or deletes, masks, or relabels stored data.

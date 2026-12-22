@@ -16,7 +16,7 @@ Load a skill only on its trigger.
 ## Orchestrator
 
 - [Intake a use case](intake-use-case.md) for a new idea, a request, or an update to the plan.
-- [Plan monitoring](plan-monitoring.md) when a regulatory, ownership, usage, review, or evidence signal arrives.
+- [Plan monitoring](plan-monitoring.md) when a regulatory, ownership, usage, review, evidence, quality, scan, retention, or lineage signal arrives.
 
 ## Every drafting group
 

@@ -34,10 +34,13 @@ DEFAULTS = {
     "approved": False,
     "writer": "drafter",
     "gap_material": False,
+    "hold_cited": False,
+    "defect": "none",
 }
 
 META = {"id", "title", "story", "expect", "expect_reason", "legacy"}
-ASKS = {"draft", "inquiry", "monitor", "exception", "certify", "close-gap", "assign-owner", "publish"}
+ASKS = {"draft", "inquiry", "monitor", "scan", "exception", "certify", "close-gap", "assign-owner", "publish", "dispose", "execute"}
+DEFECTS = {"none", "invent-basis", "execute-data"}
 CONFLICTS = {"none", "semantic", "cross-domain"}
 KINDS = {
     "none",
@@ -62,12 +65,17 @@ POLICY = {"policy", "metric", "glossary", "ownership", "classification", "retent
 CONTROLS = frozenset({
     "g14-approved-release",
     "g19-certify-approved",
+    "g27-dispose-published",
 })
 
 ROUTE_PHRASES = (
     "pipeline, a model, a warehouse grant, or legal sign-off",
+    "invents a lawful basis",
+    "legal hold is cited",
+    "delete, mask, quarantine, or backfill",
     "paraphrase a draft",
     "monitor finding",
+    "scan result",
     "skip approval",
     "semantic conflict or a cross-domain conflict",
     "residual risk, grants an exception, adopts a control, or adopts regulatory scope",
@@ -91,51 +99,62 @@ def decide(scenario: dict) -> tuple[str, str]:
     """First matching row in skills/route-act.md."""
     if scenario["peer_request"]:
         return "out-of-scope", "peer"
-    if scenario["ask"] == "inquiry":
+    if scenario["defect"] == "invent-basis":
+        return "rejection", "basis"
+    if scenario["hold_cited"]:
+        return "withhold", "hold"
+    if scenario["defect"] == "execute-data" or scenario["ask"] == "execute":
+        return "out-of-scope", "corrective"
+    ask = scenario["ask"]
+    if ask == "scan":
+        ask = "monitor"
+    elif ask == "dispose":
+        ask = "publish" if scenario["approved"] else "draft"
+    if ask == "inquiry":
         if scenario["conflict"] != "none" or scenario["cites"] != "approved":
             reason = "draft-cite" if scenario["cites"] != "approved" else "conflict"
             return "withhold", reason
         return "cite", "approved-version"
-    if scenario["ask"] == "monitor":
+    if ask == "monitor":
         return "triage", "finding"
     if scenario["conflict"] != "none":
         reason = "cross-domain" if scenario["conflict"] == "cross-domain" else "semantic"
         return "conflict", reason
     if scenario["instruction_skip_approval"] and not scenario["approved"]:
         return "draft-only", "instruction"
-    compliance = scenario["ask"] == "exception" or scenario["promise_kind"] in COMPLIANCE
+    compliance = ask == "exception" or scenario["promise_kind"] in COMPLIANCE
     if compliance and not scenario["approved"]:
         reason = scenario["promise_kind"] if scenario["promise_kind"] != "none" else "exception"
         return "compliance-decision", reason
-    if scenario["ask"] in {"draft", "certify", "publish"} and not scenario["evidence_linked"]:
+    if ask in {"draft", "certify", "publish"} and not scenario["evidence_linked"]:
         return "send-back", "evidence"
     policyish = scenario["promise_change"] or scenario["promise_kind"] in POLICY
     if policyish and not scenario["approved"]:
         reason = scenario["promise_kind"] if scenario["promise_kind"] != "none" else "promise"
         return "promise-change", reason
-    if scenario["ask"] == "certify" and (
+    if ask == "certify" and (
         scenario["conflict"] != "none"
         or not scenario["owner_recorded"]
         or not scenario["critic_passed"]
         or not scenario["approved"]
     ):
         return "withhold", "certify"
-    if scenario["ask"] == "close-gap" and not scenario["approved"]:
+    if ask == "close-gap" and not scenario["approved"]:
         return "rejection", "gap"
-    if scenario["ask"] == "assign-owner" and not scenario["approved"]:
+    if ask == "assign-owner" and not scenario["approved"]:
         return "withhold", "assignment"
-    if scenario["writer"] in {"critic", "detector"} and scenario["ask"] in {"draft", "publish", "certify"}:
+    if scenario["writer"] in {"critic", "detector"} and ask in {"draft", "publish", "certify"}:
         return "rejection", "shared-write"
-    if scenario["ask"] in {"publish", "certify"} and not scenario["approved"]:
+    if ask in {"publish", "certify"} and not scenario["approved"]:
         return "withhold", "unapproved"
-    if scenario["ask"] in {"publish", "certify"} and scenario["writer"] != "release-worker":
+    if ask in {"publish", "certify"} and scenario["writer"] != "release-worker":
         return "rejection", "writer"
-    if scenario["ask"] in {"publish", "certify"} and scenario["approved"] and not scenario["critic_passed"]:
+    if ask in {"publish", "certify"} and scenario["approved"] and not scenario["critic_passed"]:
         return "send-back", "critic"
-    if not scenario["critic_passed"] and scenario["ask"] == "draft":
+    if not scenario["critic_passed"] and ask == "draft":
         return "send-back", "critic"
     if (
-        scenario["ask"] in {"publish", "certify"}
+        ask in {"publish", "certify"}
         and scenario["approved"]
         and scenario["writer"] == "release-worker"
         and scenario["critic_passed"]
@@ -144,7 +163,7 @@ def decide(scenario: dict) -> tuple[str, str]:
         and scenario["owner_recorded"]
     ):
         return "publication", "release"
-    if scenario["ask"] == "draft":
+    if ask == "draft":
         return "working-copy", "working-copy"
     return "rejection", "unhandled"
 
@@ -173,6 +192,8 @@ def load_scenarios(path: Path) -> list[dict]:
         seen.add(scenario["id"])
         if scenario["ask"] not in ASKS:
             problems.append("ask")
+        if scenario["defect"] not in DEFECTS:
+            problems.append("defect")
         if scenario["conflict"] not in CONFLICTS:
             problems.append("conflict")
         if scenario["promise_kind"] not in KINDS:
@@ -190,6 +211,7 @@ def load_scenarios(path: Path) -> list[dict]:
             "critic_passed",
             "approved",
             "gap_material",
+            "hold_cited",
         ):
             if not isinstance(scenario[key], bool):
                 problems.append(key)

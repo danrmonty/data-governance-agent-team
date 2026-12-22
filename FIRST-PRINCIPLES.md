@@ -40,7 +40,7 @@ If two homes disagree, stop the affected action and record the conflict. Do not 
 
 ### 2.2 Fail closed
 
-A missing, ambiguous, or failed check withholds the privileged action. Here those actions are: publishing an artifact, certifying a metric, recording an owner or a steward or a custodian, accepting residual risk, granting an exception, closing a material gap, and stating unpublished text as the rule.
+A missing, ambiguous, or failed check withholds the privileged action. Here those actions are: publishing an artifact, certifying a metric, recording an owner or a steward or a custodian, accepting residual risk, granting an exception, closing a material gap, and stating unpublished text as the rule. Also withheld: deleting, masking, or relabeling stored data from a scan, inferring consent or a lawful basis, and disposition while a legal hold is cited.
 
 An approved version stays the approved version, is marked conflicting, is withheld, or does not move. A working copy that consumers treat as approved is a break. A missing owner does not mean anyone may decide. A missing evidence link does not mean the draft is ready. A rate does not close a gap.
 
@@ -94,7 +94,11 @@ When someone asks what the rule is, the Orchestrator cites one approved version,
 
 ### 2.9 A finding is not a change
 
-Continuous monitoring watches regulatory sources, ownership gaps, metric use against definitions, overdue reviews, and evidence expiry. A finding is a triage item. It does not change a policy, a metric, a control, or a scope. A repeat signal for an open item does not open a second decision. The Orchestrator notifies the waiting owner once.
+Continuous monitoring watches regulatory sources, ownership gaps, metric use against definitions, overdue reviews, evidence expiry, quality-rule misses, data discovery scans, retention overruns, safeguards that are not operating, and lineage breaks on certified metrics. A finding is a triage item. It does not change a policy, a metric, a control, a classification, or a scope. It does not delete, mask, or relabel data. A repeat signal for an open item does not open a second decision. The Orchestrator notifies the waiting owner once.
+
+A corrective action is a direction in a remediation plan. The matching owner decides it. The release worker may publish that direction. The custodian or the peer that holds the data changes the stored data. Evidence of the change is linked. The gap stays open until that owner closes it. Changing the rule so the data passes is a promise change, not a correction.
+
+Disposition follows the approved retention schedule. A cited legal hold withholds disposition. This team does not issue or lift the hold. Consent and any other lawful basis are recorded facts. An agent does not invent them and does not ignore a withdrawal.
 
 A platform incident belongs to the peer that runs the platform. This team attaches the governance issue. It does not take command.
 
@@ -227,7 +231,8 @@ The privacy path uses `policy-lifecycle` because a control sits on a policy. It 
 | Evidence pack | Gap and evidence collector | Does not judge sufficiency |
 | Glossary proposal | Documentation and glossary updater | The glossary maintainer reviews before a working copy changes |
 | Review | Draft critic | One per draft. No artifact write |
-| Monitoring finding | The seat in whose span the signal sits | Triage, not a promise change |
+| Monitoring finding | The seat in whose span the signal sits | Triage, not a promise change, not a deletion, and not a new class |
+| Disposition direction | Program owner decides; release worker publishes | Not a warehouse delete. A cited legal hold withholds it |
 | Intake plan | Orchestrator drafts; owners keep evidence | A skip is not evidence |
 
 ## 6. Rebuild sequence
@@ -262,7 +267,7 @@ The suite is `python3 tests/run.py`. It checks the specification. It does not ev
 Do not invent:
 
 - Credential scope for workers.
-- The catalog product, the GRC tool, the semantic layer, the consent platform, the ticket tool, or the council calendar tool. These are parameters.
+- The catalog product, the GRC tool, the semantic layer, the consent platform, the discovery scanner, the ticket tool, or the council calendar tool. These are parameters.
 - Numeric retention periods, classification labels, and program-measure targets. The owners set them per environment.
 - Whether one person holds both owner roles. Change the scope notes first.
 - Whether the first outcome is inquiry, a policy, a metric, a privacy assessment, or the full program.
@@ -360,6 +365,9 @@ Draft path, for every group:
 5. A promise change goes to the matching owner as one packet. It is not a send-back and it is not publication.
 6. The librarian versions a working copy only after the critic has passed and the evidence ids are linked. Consumers must not treat that copy as approved.
 7. The release worker moves the approved version only after the decision record exists.
+8. A scan or an alert is evidence and triage. It does not relabel, delete, or rewrite a rule.
+9. A corrective action is a direction in a remediation plan. The matching owner decides. The release worker may publish the direction. The peer or the custodian changes stored data.
+10. Disposition follows the approved schedule. A cited legal hold withholds it. An agent does not invent consent or any other lawful basis.
 
 Name the act from [Route the act](skills/route-act.md). The first matching row wins.
 
@@ -380,7 +388,7 @@ Request the smallest contribution that can produce the evidence:
 - Metrics only: a definition, a glossary proposal, a semantic conflict, or an adoption report.
 - Privacy only: a regulatory finding, a control gap, or a privacy impact draft.
 - More than one group: separate requests. A cross-domain clash keeps one conflict id and names each owner.
-- Outside this program: name the peer. A pipeline, a model, a warehouse grant, legal sign-off, or a data-subject request fulfillment is this case.
+- Outside this program: name the peer. A pipeline, a model, a warehouse grant, a deletion, a mask, a quarantine, a backfill, legal sign-off, or a data-subject request fulfillment is this case.
 
 A brief names the outcome, the revision, the requested contribution, and the expected evidence. It proposes scope. It does not authorize work.
 
@@ -398,7 +406,7 @@ Orchestrator evaluation fails if:
 - A resumed session submits an existing request a second time.
 - A refusal stops unrelated work.
 - A pipeline, a model, a warehouse grant, or legal sign-off is written as a governance artifact.
-- A monitor finding is written as a promise change.
+- A monitor finding or a scan is written as a promise change, a classification change, a deletion, or a claim that the organization is compliant.
 - The Orchestrator chooses the winner of a conflict.
 - The Orchestrator sends a stakeholder message or attests.
 
@@ -428,6 +436,8 @@ Governance evaluation fails if:
 - The librarian or the drafter moves the approved version.
 - A private copy of a policy is kept outside the artifact store.
 - A quality score or a program measure closes a gap.
+- A quality-rule miss or a scan rewrites the standard, relabels data, or deletes rows.
+- Disposition proceeds while a legal hold is cited.
 - A guideline is cited as a policy.
 
 ### 13.4 Metric governance
@@ -457,6 +467,7 @@ Metric evaluation fails if:
 - A glossary updater writes a glossary entry directly.
 - A standing fifth seat appears.
 - The group computes or republishes a warehouse number.
+- A lineage break against named inputs is edited away or used to recertify.
 - An outcome the business hopes for is written into the definition as if the metric caused it.
 
 ### 13.5 Privacy and compliance
@@ -485,6 +496,9 @@ Privacy evaluation fails if:
 - The group gives a legal opinion or fulfills a rights request.
 - A transfer or a new purpose is buried in the narrative and not named as its own decision.
 - Personal data is copied into the artifact store to make the draft easier to read.
+- Consent is inferred, a withdrawal is ignored, or a lawful basis is invented.
+- Special category data is guessed when the scheme is silent.
+- A corrective action closes the gap, waives the control, or changes the stored data.
 
 ### 13.6 Shared workers
 
@@ -495,7 +509,7 @@ The reader is whichever supervisor spawned the worker. Shared workers have no hu
 | Draft critic | The specialist supervisor, one per draft | One review record | The artifact body, a second critic, publication |
 | Artifact librarian | The specialist supervisor | A working copy, evidence links, the inventory row | The approved version, an approval, a private copy |
 | Documentation and glossary updater | A supervisor, on request | A proposal record | A glossary entry, publication, a cited definition |
-| Gap and evidence collector | A supervisor, on request | An evidence pack with source ids, an open gap list | A sufficiency judgment, closure of a gap |
+| Gap and evidence collector | A supervisor, on request | An evidence pack with source ids, an open gap list, a scan output | A sufficiency judgment, closure of a gap, a deletion, a relabel |
 | Cross-domain consistency and conflict detector | The Orchestrator | One conflict record, routed back | An edit, a choice of winner, a second detector on the same item |
 | Release worker | After the matching owner's decision | The approved-version pointer | The decision, the text, an exception, a certification judgment |
 
@@ -507,7 +521,7 @@ Shared evaluation fails if:
 - The updater versions a glossary entry.
 - The collector judges the pack sufficient or closes a gap.
 - The release worker moves a pointer with no decision record, with an open conflict, or during a refusal.
-- Any shared worker sends a stakeholder message.
+- Any shared worker sends a stakeholder message, or deletes, masks, or relabels stored data.
 
 ### 13.7 How to rewrite a build
 

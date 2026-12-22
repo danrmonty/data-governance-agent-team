@@ -29,7 +29,7 @@ class DocsTest(unittest.TestCase):
         text = (ROOT / "terms" / "term-list-data-governance.md").read_text()
         bullets = re.findall(r"^- .+$", text, re.M)
         self.assertEqual(len(bullets), len(set(bullets)))
-        self.assertEqual(len(bullets), 109)
+        self.assertEqual(len(bullets), 119)
 
 
 if __name__ == "__main__":

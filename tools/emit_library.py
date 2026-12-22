@@ -28,7 +28,8 @@ SOURCE = (
 
 FACETS = {
     "operating-model": "Operating-model names. The operating-model note wins where the owner has recorded one model.",
-    "reference-data": "Quality axes and reference-data names. A quality rule note wins where a rule is in force. Building a golden record is out of scope.",
+    "quality-dimensions": "Measurable characteristics of data. A quality rule note wins where a rule is in force. These names are not reference data.",
+    "reference-data": "Shared entity and code-set names. A quality rule note wins where a rule is in force. Building the table that stores a golden record is out of scope. The survivorship standard, once adopted, is a standard.",
     "metadata": "Metadata and catalog names. The artifact store and the glossary win where they speak. A catalog product is not required.",
     "metric-products": "Metric-product names. Metric definitions live in the artifact store. A semantic layer or a metric store is not required.",
     "privacy-instruments": "Laws and legal instruments. The regulatory-scope note wins on what this organization has adopted. Naming a statute does not adopt it.",

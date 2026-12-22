@@ -17,16 +17,17 @@ distinguishes:
 
 ## Definition
 
-Regulatory scope is the set of laws and duties the compliance owner has adopted for this organization.
+Regulatory compliance is not a status this team may claim. The operable object is regulatory scope: the laws and duties the compliance owner has adopted.
 
 ## Scope in this org
 
-A statute name in a draft does not add itself to the scope. The regulatory monitor files a finding when a source changes. The finding is triage. The compliance owner decides whether the scope changes. Compliance is not a claim an agent may make about the whole company.
+A statute name in a draft does not add itself to the scope. A scan, a score, or a filled assessment does not establish that the organization is compliant. The regulatory monitor files a finding when a source changes. The finding is triage. The compliance owner decides whether the scope changes.
 
 ## Not this term
 
 - GDPR or CCPA as adopted scope merely because they were named.
 - A maturity score.
+- A claim that the organization is compliant.
 
 ## Source
 

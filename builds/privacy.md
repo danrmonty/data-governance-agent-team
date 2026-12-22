@@ -15,7 +15,7 @@ Three standing seats. A standing fourth is not allowed. Evidence collection is t
 
 ## Path
 
-A monitor finding is triage. It does not change scope. A statute name does not adopt itself. Use [plan monitoring](../skills/plan-monitoring.md) and [collect evidence](../skills/collect-evidence.md).
+A monitor finding or a scan is triage. It does not change scope, class, or stored data. A statute name does not adopt itself. Consent and any other lawful basis are recorded facts. Use [plan monitoring](../skills/plan-monitoring.md) and [collect evidence](../skills/collect-evidence.md). A corrective action is a direction. It does not close the gap and it does not change the data.
 
 The drafter calls out a cross-border transfer and a new purpose as their own decisions. The compliance owner accepts residual risk, adopts a control, adopts scope, and grants an exception. The drafter does not.
 
@@ -33,3 +33,6 @@ This group fails if:
 - A standing fourth seat appears, including a second evidence collector.
 - The group gives a legal opinion, signs an agreement, or fulfills a rights request.
 - Personal data is copied into the artifact store.
+- Consent is inferred, a withdrawal is ignored, or a lawful basis is invented.
+- Special category data is guessed when the scheme is silent.
+- A corrective action closes the gap, waives the control, or changes the stored data.

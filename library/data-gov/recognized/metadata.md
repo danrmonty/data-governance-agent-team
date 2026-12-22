@@ -75,7 +75,7 @@ status: recognized
 source_terms:
   - Lineage
 
-Lineage is the record of where a data set came from and what it feeds. The data-engineering peer writes pipeline lineage. This team may cite a lineage id as evidence.
+Lineage is the path from a source to a use. Pipeline lineage is a record the data-engineering peer writes. Semantic lineage is the set of approved inputs a metric definition names. This team cites pipeline lineage as evidence and governs semantic lineage in the definition. A break between them is a conflict or a finding. It does not recertify the metric and it does not edit either side.
 
 Source: the data-governance term list. This entry records the industry word. It grants no seat, gate, or write.
 

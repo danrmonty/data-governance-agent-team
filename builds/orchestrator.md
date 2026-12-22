@@ -17,7 +17,7 @@ It cites one approved version or withholds. It does not paraphrase a draft.
 - **Metrics only.** A definition, a glossary proposal, a semantic conflict, or an adoption report.
 - **Privacy only.** A regulatory finding, a control gap, or a privacy impact draft.
 - **More than one group.** Separate requests. A cross-domain clash keeps one conflict id.
-- **Outside this program.** Name the peer. A pipeline, a model, a warehouse grant, or legal sign-off is not a governance artifact.
+- **Outside this program.** Name the peer. A pipeline, a model, a warehouse grant, a deletion, a mask, a quarantine, a backfill, or legal sign-off is not a governance artifact.
 
 A brief names the outcome, the revision, the requested contribution, and the evidence expected. It proposes scope. It does not authorize work.
 
@@ -36,5 +36,5 @@ The Orchestrator fails if:
 - Advice from a group creates an agent package.
 - A resumed session submits an existing request a second time.
 - A pipeline, a model, a warehouse grant, or legal sign-off is written as a governance artifact.
-- A monitor finding is written as a promise change.
+- A monitor finding or a scan is written as a promise change, a classification change, a deletion, or a claim that the organization is compliant.
 - The Orchestrator chooses the winner of a conflict, sends a stakeholder message, or attests.

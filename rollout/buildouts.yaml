@@ -189,7 +189,7 @@ features:
     requires: [standards, semantic-checks, control-framework]
   continuous-monitoring:
     revision: "1"
-    outcome: Regulatory, ownership, and usage signals feed triage. They do not edit artifacts.
+    outcome: Regulatory, ownership, usage, quality, scan, and retention signals feed triage. They do not edit artifacts, relabel data, or delete rows.
     question: Which signals are in the first watch, and who is notified once per open item?
     trial: Repeat one signal in an open window and show a second decision was not opened.
     requires: [consistency-detector, regulatory-monitor, stewardship-workflow]

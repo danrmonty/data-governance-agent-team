@@ -34,4 +34,6 @@ This group fails if:
 - The librarian or the drafter moves the approved version.
 - A private policy folder is kept outside the artifact store.
 - A quality score or another program measure closes a gap.
+- A quality-rule miss or a scan rewrites the standard, relabels data, or deletes rows.
+- Disposition proceeds while a legal hold is cited.
 - A guideline is cited as a policy.

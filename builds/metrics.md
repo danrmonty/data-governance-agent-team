@@ -18,7 +18,7 @@ Four standing seats. A standing fifth is not allowed.
 
 The drafter posts grain, measure, dimensions, owner, evidence, and whether a [published data product](../skills/read-product.md) already computes the number. A request to create, collect, or bless a dataset or a pipeline is out of scope. Name the data partner and stop.
 
-The semantic checker records a semantic conflict inside this group. A privacy rule or a standard that would change the definition goes through the orchestrator to the cross-domain detector. Neither checker edits the artifact to force a match.
+The semantic checker records a semantic conflict inside this group. A pipeline lineage row that contradicts the named inputs is that kind of conflict. A privacy rule or a standard that would change the definition goes through the orchestrator to the cross-domain detector. Neither checker edits the artifact to force a match.
 
 The glossary updater may only propose. The maintainer reviews the proposal before the librarian versions an entry. A cited definition changes only through the program owner.
 
@@ -35,3 +35,4 @@ This group fails if:
 - The glossary updater writes a glossary entry directly.
 - A standing fifth seat appears.
 - The group computes or republishes a warehouse number.
+- A lineage break against named inputs is edited away or used to recertify.

@@ -154,9 +154,10 @@ NOTES = [
         "fail closed",
         "Fail closed means a missing, ambiguous, or failed check withholds the privileged action.",
         "The privileged actions are publication, certification, an ownership assignment, residual-risk acceptance, an exception, closing a material gap, and stating unpublished text as the rule. "
+        "Also withheld: deleting, masking, or relabeling stored data from a scan, inferring consent or a lawful basis, and disposition while a legal hold is cited. "
         "The approved version stays, the item is marked conflicting, the answer is withheld, or the pointer does not move. "
         "A missing owner does not mean anyone may decide. A missing evidence link does not mean the draft is ready.",
-        ["Publishing because the draft reads well.", "Guessing a rule when two approved versions might fit.", "Treating a rate as a decision."],
+        ["Publishing because the draft reads well.", "Guessing a rule when two approved versions might fit.", "Treating a rate as a decision.", "Deleting rows because a scan found them."],
         "the peer teams' fail-closed rule, retargeted to governance artifacts.",
         folder=SHARED,
         distinguishes=["human-gate", "approved-version"],
@@ -324,20 +325,22 @@ NOTES = [
     n(
         "control",
         "Control",
-        "A control is a required check or restriction that reduces a data risk.",
+        "A control is an adopted measure that gives reasonable assurance a data risk is reduced.",
         "The compliance owner adopts a control and its intent. The control analyst compares adopted controls with policies and writes a gap. "
-        "The analyst does not adopt the control. Preventive, detective, and corrective are types, not separate adoptions.",
+        "The analyst does not adopt the control. A safeguard is a preventive control. A data discovery scan is one run of a detective control. "
+        "A corrective action is a direction under a corrective control. Those are not separate adoptions. A tool alert by itself is not a control.",
         ["A policy's full text.", "A maturity score.", "A tool alert by itself."],
         "the governance term list.",
         source_terms=["Control"],
-        distinguishes=["control-type", "control-framework", "control-matrix"],
+        distinguishes=["control-type", "control-framework", "control-matrix", "safeguard", "scan", "corrective-action"],
     ),
     n(
         "control-type",
         "control type",
-        "A control type says whether the control prevents, detects, or corrects.",
-        "The type is part of the control text. Changing the type changes the control and waits on the compliance owner. "
-        "An agent does not reclassify a control to make a gap disappear.",
+        "A control type says whether the control prevents a break, detects a break, or directs restoration after a break.",
+        "A safeguard is the preventive type. A data discovery scan is a run of the detective type, not a new control. "
+        "A corrective action is a direction under the corrective type, not a new adoption. "
+        "Changing the type changes the control and waits on the compliance owner. An agent does not reclassify a control to make a gap disappear.",
         ["Three different owner gates.", "A risk acceptance."],
         "the three control-type bullets on the governance term list.",
         source_terms=["Preventive control", "Detective control", "Corrective control"],
@@ -369,9 +372,9 @@ NOTES = [
         "quality-rule",
         "Data quality rules",
         "A data quality rule is a testable clause inside a standard.",
-        "The standards checker compares artifacts and cited data-product behavior with the approved rule. A miss is a finding. "
-        "The checker does not weaken the rule to clear the miss. Changing the rule is a promise.",
-        ["A quality score.", "A pipeline fix.", "The six dimension names by themselves."],
+        "The standards checker compares artifacts and cited data-product behavior with the approved rule. A rule names one recognized quality axis. "
+        "A miss is a finding. The checker does not weaken the rule to clear the miss, and does not delete or repair the data. Changing the rule is a promise.",
+        ["A quality score.", "A pipeline fix.", "The six dimension names by themselves.", "Reference data."],
         "the governance term list. The dimension names stay recognized.",
         source_terms=["Data quality rules"],
         distinguishes=["standard", "quality-score"],
@@ -403,11 +406,11 @@ NOTES = [
     n(
         "retention",
         "Data retention policy",
-        "A retention policy states how long a class of data is kept and when it is deleted.",
-        "The schedule is the artifact. Changing either is a program-owner promise. "
+        "A retention policy states how long a class of data is kept and which disposition the end of that period triggers.",
+        "The schedule is the artifact. Changing how long data is kept, or which disposition the end triggers, is a program-owner promise. "
         "A privacy draft that shortens or extends retention is that promise, not a local edit. "
-        "The team does not delete warehouse rows. Deletion, when approved, is a request to the team that holds the data.",
-        ["A backup setting.", "A minimization slogan with no schedule."],
+        "The team does not delete warehouse rows. Disposition is a separate act. A cited legal hold suspends it.",
+        ["A backup setting.", "A minimization slogan with no schedule.", "The act of deletion itself."],
         "the governance term list. The policy and the schedule share this note.",
         aliases=["Retention schedule"],
         source_terms=["Data retention policy", "Retention schedule"],
@@ -522,9 +525,11 @@ NOTES = [
         "derived-metric",
         "Derived metric",
         "A derived metric is a metric defined from other metrics.",
-        "It names those metrics' approved versions. If an input is uncertified or conflicting, the derived metric is not certified. "
+        "It names those metrics' approved versions. Those named inputs are its semantic lineage. "
+        "If an input is uncertified or conflicting, or pipeline lineage contradicts the named inputs, the derived metric is not certified. "
+        "The detector records the conflict. The detector does not edit the definition to match the pipeline. "
         "Changing an input's definition is a promise on that input, not a silent edit of the derived text.",
-        ["A copy that hides its inputs.", "Certification inherited for free."],
+        ["A copy that hides its inputs.", "Certification inherited for free.", "A pipeline lineage row used as the definition."],
         "the governance term list.",
         source_terms=["Derived metric"],
         distinguishes=["metric-definition", "certification"],
@@ -735,11 +740,11 @@ NOTES = [
     n(
         "issue",
         "Issue management",
-        "An issue is a recorded gap, conflict, or overdue review that stays open until an owner closes it.",
-        "The orchestrator files it. A specialist may attach a draft or a finding. "
-        "The record stays open when the finding is only a monitor signal. "
+        "An issue is the managed record of a nonconformity, a gap, a conflict, or an overdue review. It stays open until an owner closes it.",
+        "The orchestrator files it. A specialist may attach a draft or a finding. An alert is not yet an issue. "
+        "The record stays open when the finding is only a monitor signal or a scan result. "
         "Issue resolution time is a program measure. Shortening the clock to improve the measure is not a close.",
-        ["A closed gap with no decision.", "An incident commander role."],
+        ["A closed gap with no decision.", "An incident commander role.", "An alert that has not been triaged."],
         "the governance term list.",
         source_terms=["Issue management"],
         distinguishes=["triage", "remediation-plan", "program-measure"],
@@ -747,14 +752,75 @@ NOTES = [
     n(
         "remediation-plan",
         "Remediation plan",
-        "A remediation plan is a proposed set of steps to close a gap.",
-        "The control analyst or the ownership analyst may draft it. The plan does not close the gap. "
-        "The owner of the artifact decides. The release worker publishes a changed artifact only after that decision. "
-        "This team does not apply a warehouse fix. That work goes to the peer that holds the table.",
-        ["The close of the gap.", "A pipeline backfill."],
+        "A remediation plan is a proposed set of steps to restore conformance or to close a gap.",
+        "A step that would change stored data is a corrective action. The plan does not close the gap and does not itself change the data. "
+        "The control analyst or the ownership analyst may draft it. The owner of the artifact decides. "
+        "The release worker publishes a changed artifact only after that decision. "
+        "The custodian or the data-engineering peer applies a warehouse fix. This team links evidence of what they did.",
+        ["The close of the gap.", "A pipeline backfill.", "A waiver of the control."],
         "the governance term list.",
         source_terms=["Remediation plan"],
-        distinguishes=["issue", "human-gate"],
+        distinguishes=["issue", "human-gate", "corrective-action", "exception"],
+    ),
+    n(
+        "safeguard",
+        "Safeguard",
+        "A safeguard is a preventive control: a technical or organizational measure that stops a break before it happens.",
+        "The compliance owner adopts it as a control. Naming a product does not adopt the safeguard. "
+        "A safeguard does not detect a break and does not correct one. An alert that a safeguard is silent is a finding, not a new measure.",
+        ["A detective scan.", "A tool named in a draft.", "An exception."],
+        "the governance term list.",
+        source_terms=["Safeguard"],
+        distinguishes=["control", "control-type", "alert", "scan"],
+    ),
+    n(
+        "scan",
+        "Data discovery scan",
+        "A data discovery scan is one run of a detective control. It returns evidence of a possible break.",
+        "The evidence may show a possible class, a quality miss, a retention overrun, a missing lawful basis, or a lineage break. "
+        "The gap and evidence collector may put the output in a pack. The control analyst or the standards checker writes the finding in that seat's span. "
+        "The scan does not change the classification scheme, the metric, the schedule, or the stored data. It does not certify a metric.",
+        ["The classification scheme.", "A deletion.", "An approval."],
+        "the governance term list.",
+        source_terms=["Data discovery scan"],
+        distinguishes=["alert", "data-classification", "monitoring", "evidence-pack"],
+    ),
+    n(
+        "alert",
+        "Alert",
+        "An alert is the signal a scan or a monitor raises for one open break.",
+        "The orchestrator files it once as triage. It is not an issue until triage makes it one. "
+        "A repeat in the same open window does not open a second decision and does not send a second notice. "
+        "An alert does not authorize a corrective action, a deletion, or a change of rule.",
+        ["A control.", "An issue record.", "A second notice for the same open item."],
+        "the governance term list.",
+        source_terms=["Alert"],
+        distinguishes=["monitoring", "triage", "issue", "scan"],
+    ),
+    n(
+        "nonconformity",
+        "Nonconformity",
+        "A nonconformity is a demonstrated break of an approved rule, shown by linked evidence.",
+        "Conformance means the data or the process matches that rule. The standards checker, the control analyst, or the semantic checker may record the break. "
+        "The record is not the issue, not residual-risk acceptance, and not an exception. "
+        "Changing the rule so the data passes is a promise change, not a clearance of the break.",
+        ["An alert with no evidence.", "A quality score.", "A waiver."],
+        "the governance term list.",
+        source_terms=["Nonconformity"],
+        distinguishes=["issue", "alert", "quality-rule", "exception"],
+    ),
+    n(
+        "corrective-action",
+        "Corrective action",
+        "A corrective action is a directed step to restore conformance with an approved rule.",
+        "The step may say stop use, quarantine, mask, dispose, or repair a definition. It lives in a remediation plan. "
+        "The matching owner decides before the direction is published. The release worker publishes the direction. "
+        "The custodian or the data-engineering peer changes stored data. This team does not. "
+        "Evidence of completion is linked. The action does not close the gap, grant an exception, or change the rule to fit the data.",
+        ["The warehouse change.", "The close of the gap.", "An exception."],
+        "the governance term list.",
+        source_terms=["Corrective action"],
+        distinguishes=["remediation-plan", "control-type", "exception", "issue"],
     ),
     n(
         "exception",
@@ -794,14 +860,15 @@ NOTES = [
     n(
         "monitoring",
         "Continuous monitoring",
-        "Continuous monitoring watches regulatory change, ownership gaps, metric use against definitions, overdue reviews, and evidence expiry.",
-        "A finding is a triage item. It does not change a policy, a metric, a control, or a scope. "
-        "The regulatory monitor, the ownership analyst, and the adoption analyst may each write findings in their span. "
+        "Continuous monitoring watches regulatory change, ownership gaps, metric use against definitions, overdue reviews, evidence expiry, quality-rule misses, data discovery scans, retention overruns, and safeguards that are not operating.",
+        "A finding is a triage item. It does not change a policy, a metric, a control, a classification, or a scope, and it does not delete or relabel data. "
+        "The regulatory monitor, the ownership analyst, the adoption analyst, the standards checker, the control analyst, and the stewardship workflow supporter may each write findings in their span. "
+        "A lineage break against a metric's named inputs is a conflict for the semantic checker. "
         "The orchestrator routes the finding once. A repeat in the same open window does not create a second decision.",
-        ["A policy edit.", "A certification.", "A page that grants an exception."],
+        ["A policy edit.", "A certification.", "A page that grants an exception.", "A deletion."],
         "the governance term list.",
         source_terms=["Continuous monitoring"],
-        distinguishes=["regulatory-monitor", "triage", "issue"],
+        distinguishes=["regulatory-monitor", "triage", "issue", "scan", "alert"],
     ),
     n(
         "program-measure",
@@ -835,36 +902,77 @@ NOTES = [
     n(
         "personal-data",
         "Personal data / PII",
-        "Personal data is data that relates to an identified or identifiable person. PII is the same class in this program unless the classification scheme says otherwise.",
-        "The scheme, once approved, is the local list. A drafter does not drop a field from the class to make a draft pass. "
+        "Personal data is any information relating to an identified or identifiable natural person. PII is information that can distinguish or trace a person's identity, alone or when linked with other information.",
+        "The two overlap. They are not synonyms. The approved classification scheme says which label applies to a field. "
+        "Until the scheme says, a draft that needs the distinction is a send-back. A drafter does not drop a field from either class to make a draft pass. "
         "Handling rules follow the classification and the purpose. This team does not store a new copy of the personal data in the artifact store.",
-        ["Sensitive data as a synonym when the scheme separates them.", "A free-text dump inside a policy draft."],
+        ["A synonym for PII.", "Sensitive data as a synonym.", "Special category data as a synonym.", "A free-text dump inside a policy draft."],
         "the governance term list.",
         aliases=["PII", "personal data"],
         source_terms=["Personal data / PII"],
-        distinguishes=["sensitive-data", "data-classification"],
+        distinguishes=["sensitive-data", "data-classification", "special-category-data"],
     ),
     n(
         "sensitive-data",
         "Sensitive data",
-        "Sensitive data is the class the approved scheme marks for stricter handling than ordinary personal data.",
-        "Until the scheme exists, a draft that needs the distinction is a send-back, not a guess. "
+        "Sensitive data is the handling class the approved scheme marks as stricter than ordinary personal data.",
+        "It is not a synonym for special category data, and it is not a synonym for PII. "
+        "Until the scheme draws the line, a draft that needs the distinction is a send-back, not a guess. "
         "The privacy drafter cites the scheme. The drafter does not invent a stricter or looser class.",
-        ["All personal data, when the scheme has not said so.", "A secret such as a password."],
+        ["All personal data, when the scheme has not said so.", "Special category data.", "A secret such as a password."],
         "the governance term list.",
         source_terms=["Sensitive data"],
-        distinguishes=["personal-data", "data-classification"],
+        distinguishes=["personal-data", "data-classification", "special-category-data"],
     ),
     n(
         "consent",
         "Consent management",
-        "Consent management is the system-of-record practice that records a person's consent.",
-        "This team may draft how consent is described in a policy. It does not write a consent record and it does not infer consent from a draft. "
-        "A missing consent record is evidence for a privacy impact draft. It is not something an agent fills in.",
-        ["A policy sentence that says consent was obtained.", "A checkbox this repository stores."],
+        "Consent management is the practice of collecting, recording, and honoring a freely given, specific, informed agreement, including a withdrawal.",
+        "Consent is one lawful basis, not the only one. This team may draft how a policy describes consent. "
+        "It does not write a consent record, does not infer consent, and does not treat a withdrawal as agreement. "
+        "A missing record is evidence of a gap. It is not something an agent fills in.",
+        ["A policy sentence that says consent was obtained.", "A checkbox this repository stores.", "Silence treated as agreement."],
         "the governance term list.",
         source_terms=["Consent management"],
-        distinguishes=["purpose-limitation", "evidence-pack"],
+        distinguishes=["purpose-limitation", "evidence-pack", "lawful-basis"],
+    ),
+    n(
+        "lawful-basis",
+        "Lawful basis",
+        "A lawful basis is the recorded reason processing of personal data is allowed.",
+        "Consent is one basis, not the only one. The privacy drafter names the basis the compliance owner recorded. "
+        "The drafter does not invent a basis. A missing basis stays missing. A new basis is a compliance decision. "
+        "When the basis would also change a metric, a purpose, or a retention rule, the program owner has a separate decision.",
+        ["Consent as the only possible reason.", "A basis inferred from a draft.", "A scan that finds no record and writes one."],
+        "the governance term list.",
+        source_terms=["Lawful basis"],
+        distinguishes=["consent", "purpose-limitation", "regulatory-scope"],
+    ),
+    n(
+        "special-category-data",
+        "Special category data",
+        "Special category data is personal data an adopted scope treats as needing a further condition before processing.",
+        "The class includes health data, biometrics used to identify someone, and the other classes that scope lists. "
+        "It is not a synonym for sensitive data and not a synonym for PII. "
+        "Until the classification scheme names the class, a draft that needs it is a send-back. "
+        "The privacy drafter does not guess the class to make a control apply, or to avoid one.",
+        ["All sensitive data.", "All personal data.", "A secret such as a password."],
+        "the governance term list.",
+        source_terms=["Special category data"],
+        distinguishes=["sensitive-data", "personal-data", "data-classification"],
+    ),
+    n(
+        "disposition",
+        "Disposition",
+        "Disposition is the erasure, destruction, or archival transfer that a retention schedule triggers.",
+        "It is not the schedule. The program owner decides a change to which disposition the schedule triggers. "
+        "A direction to dispose named records may be drafted and, after that decision, published by the release worker. "
+        "The custodian or the data-engineering peer changes the stored data. This team does not. "
+        "A cited legal hold withholds disposition. This team does not issue or lift the hold.",
+        ["The retention schedule.", "A backup setting.", "A legal hold issued by this team."],
+        "the governance term list.",
+        source_terms=["Disposition"],
+        distinguishes=["retention", "corrective-action", "exception"],
     ),
     n(
         "purpose-limitation",
@@ -892,11 +1000,10 @@ NOTES = [
     n(
         "regulatory-scope",
         "Regulatory compliance",
-        "Regulatory scope is the set of laws and duties the compliance owner has adopted for this organization.",
-        "A statute name in a draft does not add itself to the scope. The regulatory monitor files a finding when a source changes. "
-        "The finding is triage. The compliance owner decides whether the scope changes. "
-        "Compliance is not a claim an agent may make about the whole company.",
-        ["GDPR or CCPA as adopted scope merely because they were named.", "A maturity score."],
+        "Regulatory compliance is not a status this team may claim. The operable object is regulatory scope: the laws and duties the compliance owner has adopted.",
+        "A statute name in a draft does not add itself to the scope. A scan, a score, or a filled assessment does not establish that the organization is compliant. "
+        "The regulatory monitor files a finding when a source changes. The finding is triage. The compliance owner decides whether the scope changes.",
+        ["GDPR or CCPA as adopted scope merely because they were named.", "A maturity score.", "A claim that the organization is compliant."],
         "the governance term list. The statute names stay recognized.",
         aliases=["regulatory scope"],
         source_terms=["Regulatory compliance"],

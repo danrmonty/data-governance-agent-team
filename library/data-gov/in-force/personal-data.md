@@ -11,21 +11,24 @@ source_terms:
 distinguishes:
   - sensitive-data
   - data-classification
+  - special-category-data
 ---
 
 # Personal data / PII
 
 ## Definition
 
-Personal data is data that relates to an identified or identifiable person. PII is the same class in this program unless the classification scheme says otherwise.
+Personal data is any information relating to an identified or identifiable natural person. PII is information that can distinguish or trace a person's identity, alone or when linked with other information.
 
 ## Scope in this org
 
-The scheme, once approved, is the local list. A drafter does not drop a field from the class to make a draft pass. Handling rules follow the classification and the purpose. This team does not store a new copy of the personal data in the artifact store.
+The two overlap. They are not synonyms. The approved classification scheme says which label applies to a field. Until the scheme says, a draft that needs the distinction is a send-back. A drafter does not drop a field from either class to make a draft pass. Handling rules follow the classification and the purpose. This team does not store a new copy of the personal data in the artifact store.
 
 ## Not this term
 
-- Sensitive data as a synonym when the scheme separates them.
+- A synonym for PII.
+- Sensitive data as a synonym.
+- Special category data as a synonym.
 - A free-text dump inside a policy draft.
 
 ## Source

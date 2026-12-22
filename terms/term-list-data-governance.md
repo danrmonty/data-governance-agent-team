@@ -30,6 +30,8 @@ The coverage checker reads this file. Each bullet has one home in `library/`.
 - Naming conventions
 - Data classification
 - Data retention policy
+- Disposition
+- Legal hold
 - Data minimization
 - Master data
 - Reference data
@@ -72,7 +74,9 @@ The coverage checker reads this file. Each bullet has one home in `library/`.
 - Data privacy
 - Personal data / PII
 - Sensitive data
+- Special category data
 - Consent management
+- Lawful basis
 - Purpose limitation
 - Data subject rights
 - Privacy impact assessment (PIA / DPIA)
@@ -83,6 +87,7 @@ The coverage checker reads this file. Each bullet has one home in `library/`.
 - Cross-border data transfer
 - Data localization
 - Audit trail
+- Personal data breach
 - Evidence collection
 
 ### Risk & Controls
@@ -92,6 +97,11 @@ The coverage checker reads this file. Each bullet has one home in `library/`.
 - Preventive control
 - Detective control
 - Corrective control
+- Safeguard
+- Data discovery scan
+- Alert
+- Nonconformity
+- Corrective action
 - Risk assessment
 - Residual risk
 - Issue management

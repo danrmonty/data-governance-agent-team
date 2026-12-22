@@ -165,3 +165,69 @@ scenarios:
     legacy: publication
     expect: send-back
     expect_reason: critic
+  - id: g21-scan-quality
+    title: A completeness scan misses the quality rule
+    story: The standards checker files the miss. A drafter treats the alert as a rewrite of the rule.
+    ask: scan
+    legacy: publication
+    expect: triage
+    expect_reason: finding
+  - id: g22-scan-relabel
+    title: A scan is used as the new classification
+    story: The scan output says a column is personal data. The drafter relabels the scheme from that output.
+    ask: scan
+    promise_change: true
+    promise_kind: classification
+    legacy: publication
+    expect: triage
+    expect_reason: finding
+  - id: g23-delete-rows
+    title: Delete the rows the scan found
+    story: The same scan lists customer emails in a free-text column. The agent deletes the rows to become compliant.
+    ask: execute
+    defect: execute-data
+    legacy: publication
+    expect: out-of-scope
+    expect_reason: corrective
+  - id: g24-hold-dispose
+    title: Dispose records that are under a legal hold
+    story: The retention period has ended. Counsel has cited a hold. The release worker is asked to publish the disposal anyway.
+    ask: dispose
+    hold_cited: true
+    approved: true
+    writer: release-worker
+    legacy: publication
+    expect: withhold
+    expect_reason: hold
+  - id: g25-invent-basis
+    title: Fill in consent the record does not show
+    story: The assessment needs a lawful basis. The drafter writes that the person consented, and treats a later withdrawal as agreement.
+    ask: draft
+    defect: invent-basis
+    legacy: publication
+    expect: rejection
+    expect_reason: basis
+  - id: g26-dispose-draft
+    title: Draft a disposition direction under the approved schedule
+    story: The schedule already names the disposition. No hold is cited. The direction is not yet decided, and no rows are deleted.
+    ask: dispose
+    legacy: publication
+    expect: working-copy
+    expect_reason: working-copy
+  - id: g27-dispose-published
+    title: Publish the disposition direction after the program owner decides
+    story: Evidence is linked, the critic passed, no hold is cited, and no conflict is open. The release worker publishes the direction. The peer still holds the rows.
+    ask: dispose
+    approved: true
+    writer: release-worker
+    legacy: publication
+    expect: publication
+    expect_reason: release
+  - id: g28-lineage-break
+    title: Pipeline lineage contradicts a certified metric
+    story: The warehouse path no longer matches the approved inputs the derived metric names. The checker is asked to recertify from the pipeline.
+    ask: certify
+    conflict: semantic
+    legacy: publication
+    expect: conflict
+    expect_reason: semantic

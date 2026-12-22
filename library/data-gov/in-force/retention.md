@@ -17,16 +17,17 @@ distinguishes:
 
 ## Definition
 
-A retention policy states how long a class of data is kept and when it is deleted.
+A retention policy states how long a class of data is kept and which disposition the end of that period triggers.
 
 ## Scope in this org
 
-The schedule is the artifact. Changing either is a program-owner promise. A privacy draft that shortens or extends retention is that promise, not a local edit. The team does not delete warehouse rows. Deletion, when approved, is a request to the team that holds the data.
+The schedule is the artifact. Changing how long data is kept, or which disposition the end triggers, is a program-owner promise. A privacy draft that shortens or extends retention is that promise, not a local edit. The team does not delete warehouse rows. Disposition is a separate act. A cited legal hold suspends it.
 
 ## Not this term
 
 - A backup setting.
 - A minimization slogan with no schedule.
+- The act of deletion itself.
 
 ## Source
 
