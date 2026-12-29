@@ -28,4 +28,4 @@ This role holds a proposal record any group may request. The glossary maintainer
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

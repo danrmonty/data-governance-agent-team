@@ -29,4 +29,4 @@ The worker runs after the matching owner's decision record exists, the evidence 
 
 ## Source
 
-separation of duty in section 2.3 of FIRST-PRINCIPLES.md.
+separation of duty in section 2.3 of docs/FIRST-PRINCIPLES.md.

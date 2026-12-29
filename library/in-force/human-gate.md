@@ -30,4 +30,4 @@ The gates are: publish an artifact, certify a metric, assign or change an owner 
 
 ## Source
 
-section 2.4 and section 13 of FIRST-PRINCIPLES.md.
+section 2.4 and section 13 of docs/FIRST-PRINCIPLES.md.

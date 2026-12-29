@@ -30,4 +30,4 @@ This role holds one review record: defects, missing evidence, unlabeled promises
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

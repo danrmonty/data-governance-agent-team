@@ -28,4 +28,4 @@ This role holds packs for review, attestation, and the council cadence, and the 
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

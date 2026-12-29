@@ -1,6 +1,6 @@
 # Privacy and compliance
 
-The reader is the compliance owner. The agent report is the Privacy supervisor. The full contract is [FIRST-PRINCIPLES.md section 13.5](../FIRST-PRINCIPLES.md#135-privacy-and-compliance).
+The reader is the compliance owner. The agent report is the Privacy supervisor. The full contract is [docs/FIRST-PRINCIPLES.md section 13.5](../docs/FIRST-PRINCIPLES.md#135-privacy-and-compliance).
 
 ## Span
 

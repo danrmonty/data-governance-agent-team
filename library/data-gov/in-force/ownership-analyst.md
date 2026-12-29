@@ -28,4 +28,4 @@ This role holds analysis of owners, stewards, custodians, domains, and RACI draf
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

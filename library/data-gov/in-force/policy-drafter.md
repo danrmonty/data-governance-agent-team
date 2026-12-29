@@ -28,4 +28,4 @@ This role holds working drafts of policies, standards, procedures, and guideline
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

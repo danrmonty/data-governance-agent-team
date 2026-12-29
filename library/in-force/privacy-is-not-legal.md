@@ -28,4 +28,4 @@ A data processing agreement, a statute, and a rights request may appear as evide
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md. The statute names and the processing agreement stay recognized terms.
+section 13 of docs/FIRST-PRINCIPLES.md. The statute names and the processing agreement stay recognized terms.

@@ -28,4 +28,4 @@ This role holds research notes and working drafts of metric definitions, includi
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

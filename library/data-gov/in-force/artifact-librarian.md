@@ -30,4 +30,4 @@ This role holds a working copy, its evidence links, and the inventory row. The c
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

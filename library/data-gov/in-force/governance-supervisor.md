@@ -28,4 +28,4 @@ This role holds routing inside the group, the spawn of one critic and one librar
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.
