@@ -30,4 +30,4 @@ Program-owner promises are policy meaning, standard meaning, a glossary definiti
 
 ## Source
 
-section 2.4 of FIRST-PRINCIPLES.md.
+section 2.4 of docs/FIRST-PRINCIPLES.md.

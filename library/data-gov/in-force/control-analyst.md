@@ -28,4 +28,4 @@ This role holds gap records between adopted controls, approved policies, and the
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

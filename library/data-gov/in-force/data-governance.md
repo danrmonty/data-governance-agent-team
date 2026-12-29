@@ -29,4 +29,4 @@ This repository specifies that program. Agents draft, check, collect evidence, a
 
 ## Source
 
-the opening term of the governance list, bound to the job in FIRST-PRINCIPLES.md.
+the opening term of the governance list, bound to the job in docs/FIRST-PRINCIPLES.md.

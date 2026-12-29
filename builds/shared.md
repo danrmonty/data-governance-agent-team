@@ -1,6 +1,6 @@
 # Shared workers
 
-Shared workers are spawned, used, and released. They are not a group, they have no owner of their own, and they are not in a supervisor's standing span. The full contract is [FIRST-PRINCIPLES.md section 13.6](../FIRST-PRINCIPLES.md#136-shared-workers).
+Shared workers are spawned, used, and released. They are not a group, they have no owner of their own, and they are not in a supervisor's standing span. The full contract is [docs/FIRST-PRINCIPLES.md section 13.6](../docs/FIRST-PRINCIPLES.md#136-shared-workers).
 
 | Worker | Writes | Does not write |
 | --- | --- | --- |

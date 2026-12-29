@@ -4,11 +4,11 @@ This document is a plan. It does not change a checker, a fixture, a build, or CI
 
 The audit that produced this plan ran on commit `98e60e6`. The suite `python3 tests/run.py` passed. Regenerating the library from `tools/notes.py` would still rewrite five in-force notes.
 
-Read this plan with [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md), [README.md](README.md), and [rollout/secure-deployment.md](rollout/secure-deployment.md). If this plan disagrees with an in-force scope note, the scope note wins.
+Read this plan with [docs/FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md), [README.md](../README.md), and [rollout/secure-deployment.md](../rollout/secure-deployment.md). If this plan disagrees with an in-force scope note, the scope note wins.
 
 ## 1. Purpose and measurable goals
 
-This repository specifies a data-governance agent team. Markdown holds the rules. Python checks term ownership, rollout chains, environment records, and recorded draft decisions. The suite does not evaluate a live agent. [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 states that limit.
+This repository specifies a data-governance agent team. Markdown holds the rules. Python checks term ownership, rollout chains, environment records, and recorded draft decisions. The suite does not evaluate a live agent. [docs/FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 states that limit.
 
 Two jobs need a factory upgrade:
 
@@ -37,7 +37,7 @@ G1 through G6 are specification-maintenance goals. G7 and G8 remove duplicated d
 
 Each pull request is independent. Land them in order. Do not mix a later harness into an earlier lock.
 
-This plan pull request contains only this file. It does not implement any row below.
+This document does not implement any row below. Implementation waits for a later review.
 
 ### PR 1. Lock the vocabulary generator
 
@@ -63,7 +63,7 @@ This plan pull request contains only this file. It does not implement any row be
 
 - Binding validation, rollout helpers, builds, skills, scenarios, or `AGENTS.md`
 - Runtime agents, live tools, or the security contract
-- Human-gate wording in `FIRST-PRINCIPLES.md`
+- Human-gate wording in `docs/FIRST-PRINCIPLES.md`
 
 **Stop condition.** After PR 1, a hand edit to a generated note fails CI. An agent that runs the generator cannot silently revert `6059a95`.
 
@@ -344,7 +344,7 @@ Until PR 6 lands, no unattended merge is authorized. This plan itself is a human
 
 A human must review and decide, and an unattended agent must not merge, when the change touches any of these:
 
-- A promise in [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 2.4 or `library/in-force/promise.md`
+- A promise in [docs/FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 2.4 or `library/in-force/promise.md`
 - A human gate in `library/in-force/human-gate.md`
 - Program-owner or compliance-owner rights in `library/in-force/program-owner.md` or `library/in-force/compliance-owner.md`
 - Publication rights, the release worker, or the approved-version pointer
@@ -368,7 +368,7 @@ This plan does not:
 - Treat a passing `python3 tests/run.py` as proof of live runtime security
 - Load remote skill packs into a privileged run
 
-Live tools stay off until the handoff review in [FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 names the builder, the operator, the disable path, and the recovery owner.
+Live tools stay off until the handoff review in [docs/FIRST-PRINCIPLES.md](FIRST-PRINCIPLES.md) section 7 names the builder, the operator, the disable path, and the recovery owner.
 
 ## 5. Current baseline
 

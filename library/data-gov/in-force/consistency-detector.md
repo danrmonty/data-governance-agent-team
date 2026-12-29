@@ -28,4 +28,4 @@ This role holds one conflict record when a privacy rule, a standard, and a metri
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

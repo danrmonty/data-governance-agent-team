@@ -28,4 +28,4 @@ This role holds working copies of glossary entries and metric documentation afte
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

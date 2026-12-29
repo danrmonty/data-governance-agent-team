@@ -1,6 +1,6 @@
 # Orchestrator
 
-The readers are the sponsor, the program owner, and the compliance owner. The agent report is the Orchestrator. The meaning is [Orchestrator](../library/in-force/orchestrator.md). The full contract is [FIRST-PRINCIPLES.md section 13.2](../FIRST-PRINCIPLES.md#132-orchestrator).
+The readers are the sponsor, the program owner, and the compliance owner. The agent report is the Orchestrator. The meaning is [Orchestrator](../library/in-force/orchestrator.md). The full contract is [docs/FIRST-PRINCIPLES.md section 13.2](../docs/FIRST-PRINCIPLES.md#132-orchestrator).
 
 ## Duty
 

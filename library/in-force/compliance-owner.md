@@ -29,4 +29,4 @@ The privacy supervisor is this owner's agent report. The owner does not rewrite 
 
 ## Source
 
-section 1 of FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.
+section 1 of docs/FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.

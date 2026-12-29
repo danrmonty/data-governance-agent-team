@@ -29,4 +29,4 @@ This role holds an evidence pack with source ids, and a gap list that stays open
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

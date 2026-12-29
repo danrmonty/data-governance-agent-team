@@ -1,6 +1,6 @@
 # Metric governance
 
-The reader is the program owner. The agent report is the Metric supervisor. The full contract is [FIRST-PRINCIPLES.md section 13.4](../FIRST-PRINCIPLES.md#134-metric-governance).
+The reader is the program owner. The agent report is the Metric supervisor. The full contract is [docs/FIRST-PRINCIPLES.md section 13.4](../docs/FIRST-PRINCIPLES.md#134-metric-governance).
 
 ## Span
 

@@ -28,4 +28,4 @@ This role holds reports of who uses a metric, whether that use matches the defin
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

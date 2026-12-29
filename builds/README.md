@@ -1,6 +1,6 @@
 # Team builds
 
-These documents assign seats, workers, gates, and writes. They are rewritten from [section 13](../FIRST-PRINCIPLES.md#13-team-design). They cite the [library](../library/README.md) for meaning and the [skills](../skills/README.md) for procedure.
+These documents assign seats, workers, gates, and writes. They are rewritten from [section 13](../docs/FIRST-PRINCIPLES.md#13-team-design). They cite the [library](../library/README.md) for meaning and the [skills](../skills/README.md) for procedure.
 
 | Build | Reader | Agent report |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ These documents assign seats, workers, gates, and writes. They are rewritten fro
 | [Privacy and compliance](privacy.md) | Compliance owner | Privacy supervisor |
 | [Shared workers](shared.md) | The supervisor who spawned the worker | None. Workers are not a group |
 
-A skill cannot add a seat, a gate, or a write. People can walk these duties by hand. An agent package is an optional executor. Keep it disabled until the handoff review in [FIRST-PRINCIPLES.md](../FIRST-PRINCIPLES.md#7-acceptance-for-a-rebuild).
+A skill cannot add a seat, a gate, or a write. People can walk these duties by hand. An agent package is an optional executor. Keep it disabled until the handoff review in [docs/FIRST-PRINCIPLES.md](../docs/FIRST-PRINCIPLES.md#7-acceptance-for-a-rebuild).
 
 ## Shared security boundary
 

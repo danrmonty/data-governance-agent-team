@@ -28,4 +28,4 @@ This role holds findings that a cited regulatory source changed, each finding ti
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.

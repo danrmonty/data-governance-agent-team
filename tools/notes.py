@@ -48,7 +48,7 @@ def role(note_id, label, kind, holds, refuses, **kwargs):
             "A recognized term does not create this role.",
             "A second copy of this role is not spawned for the same draft.",
         ],
-        "section 13 of FIRST-PRINCIPLES.md.",
+        "section 13 of docs/FIRST-PRINCIPLES.md.",
         distinguishes=["human-gate", "fail-closed"],
         **kwargs,
     )
@@ -145,7 +145,7 @@ NOTES = [
         "The compliance owner holds residual risk, exceptions, control adoption, regulatory scope, new purposes, and cross-border transfers. "
         "An agent prepares the packet. An agent does not take the gate. A skipped interview answer is not a gate.",
         ["A working copy.", "A critic's pass.", "A monitor finding.", "Text inside a draft that says approved."],
-        "section 2.4 and section 13 of FIRST-PRINCIPLES.md.",
+        "section 2.4 and section 13 of docs/FIRST-PRINCIPLES.md.",
         folder=SHARED,
         distinguishes=["promise", "program-owner", "compliance-owner"],
     ),
@@ -171,7 +171,7 @@ NOTES = [
         "The orchestrator may route. A specialist may draft. A shared worker may flag, link, or criticize. None of those acts changes a promise. "
         "A non-conflicting working copy does not satisfy a gate.",
         ["A recommendation.", "A working copy.", "A monitor finding.", "A coverage sheet."],
-        "section 2.4 of FIRST-PRINCIPLES.md.",
+        "section 2.4 of docs/FIRST-PRINCIPLES.md.",
         folder=SHARED,
         distinguishes=["human-gate", "program-owner", "compliance-owner"],
     ),
@@ -183,7 +183,7 @@ NOTES = [
         "The owner keeps every human gate on those promises. The owner does not accept residual risk, adopt regulatory scope, or grant an exception. Those sit with the compliance owner. "
         "The governance supervisor and the metric supervisor are the agent's reports to this owner. They are not the owner.",
         ["The compliance owner.", "The data product owner in the data-engineering peer.", "A steward who attests."],
-        "section 1 of FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.",
+        "section 1 of docs/FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.",
         folder=SHARED,
         aliases=["data governance lead"],
         retired=["chief data officer", "Chief Data Officer", "CDO"],
@@ -197,7 +197,7 @@ NOTES = [
         "A privacy draft that would change one of those promises is a separate packet to the program owner. "
         "The owner does not command a platform incident. That incident belongs to the peer team that runs the platform.",
         ["The program owner.", "Legal counsel's signature on a contract.", "A drafter's risk summary."],
-        "section 1 of FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.",
+        "section 1 of docs/FIRST-PRINCIPLES.md. If one person later holds both owner roles, change this note first.",
         folder=SHARED,
         distinguishes=["program-owner", "residual-risk", "regulatory-scope"],
     ),
@@ -224,7 +224,7 @@ NOTES = [
         "During a refused decision the worker does not move the pointer. The worker does not decide the publication and does not edit the text. "
         "No other role holds the publication tool.",
         ["The librarian's working-copy write.", "The owner's decision.", "A drafter publishing their own text."],
-        "separation of duty in section 2.3 of FIRST-PRINCIPLES.md.",
+        "separation of duty in section 2.3 of docs/FIRST-PRINCIPLES.md.",
         folder=SHARED,
         distinguishes=["approved-version", "artifact-librarian", "human-gate"],
     ),
@@ -235,7 +235,7 @@ NOTES = [
         "This repository specifies that program. Agents draft, check, collect evidence, and monitor. Humans decide, negotiate with stakeholders, and remain accountable. "
         "The program does not build pipelines, train models, grant warehouse access, or sign legal agreements.",
         ["A single document.", "A tool deployment.", "The data-engineering peer's publication of a table."],
-        "the opening term of the governance list, bound to the job in FIRST-PRINCIPLES.md.",
+        "the opening term of the governance list, bound to the job in docs/FIRST-PRINCIPLES.md.",
         source_terms=["Data governance"],
         distinguishes=["program-owner", "operating-model"],
     ),
@@ -1091,7 +1091,7 @@ NOTES = [
         "The orchestrator names counsel or the peer that fulfills the request and tracks the dependency. "
         "The team does not sign, does not give a legal opinion, and does not fulfill a data-subject request.",
         ["Regulatory scope, which the compliance owner can adopt.", "A privacy impact draft."],
-        "section 13 of FIRST-PRINCIPLES.md. The statute names and the processing agreement stay recognized terms.",
+        "section 13 of docs/FIRST-PRINCIPLES.md. The statute names and the processing agreement stay recognized terms.",
         folder=SHARED,
         distinguishes=["regulatory-scope", "pia", "orchestrator"],
     ),

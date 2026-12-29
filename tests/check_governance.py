@@ -224,7 +224,7 @@ def load_scenarios(path: Path) -> list[dict]:
 def skill_gaps() -> list[str]:
     route = (ROOT / "skills" / "route-act.md").read_text()
     review = (ROOT / "skills" / "review-draft.md").read_text()
-    principles = (ROOT / "FIRST-PRINCIPLES.md").read_text()
+    principles = (ROOT / "docs/FIRST-PRINCIPLES.md").read_text()
     gaps = [f"ROUTE {phrase}" for phrase in ROUTE_PHRASES if phrase not in route]
     gaps.extend(f"REVIEW {phrase}" for phrase in REVIEW_PHRASES if phrase not in review)
     builds = {

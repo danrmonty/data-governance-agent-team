@@ -28,4 +28,4 @@ This role holds conflict records inside the metric and glossary set: one name wi
 
 ## Source
 
-section 13 of FIRST-PRINCIPLES.md.
+section 13 of docs/FIRST-PRINCIPLES.md.
